@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "creation": "2026-11-23 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "environment",
+  "api_key",
+  "column_break_creds",
+  "channex_property_id",
+  "default_company",
+  "section_status",
+  "webhook_url",
+  "last_sync_on",
+  "column_break_sync",
+  "sync_status",
+  "last_error",
+  "section_mappings",
+  "room_type_mappings"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Integration"
+  },
+  {
+   "default": "Staging",
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "label": "Environment",
+   "options": "Staging\nProduction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "Channex API Key"
+  },
+  {
+   "fieldname": "column_break_creds",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channex_property_id",
+   "fieldtype": "Data",
+   "label": "Channex Property ID",
+   "description": "UUID of the property in Channex"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "Sync Status & Webhook"
+  },
+  {
+   "fieldname": "webhook_url",
+   "fieldtype": "Data",
+   "label": "Webhook URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync_on",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Sync",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_sync",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Idle",
+   "fieldname": "sync_status",
+   "fieldtype": "Data",
+   "label": "Sync Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_mappings",
+   "fieldtype": "Section Break",
+   "label": "Room Type Mappings"
+  },
+  {
+   "fieldname": "room_type_mappings",
+   "fieldtype": "Table",
+   "label": "Room Type Mappings",
+   "options": "Hotel Channex Room Mapping"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-23 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Hotel Channex Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Hospitality Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

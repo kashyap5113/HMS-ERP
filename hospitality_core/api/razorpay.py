@@ -95,6 +95,55 @@ def verify_payment(token, razorpay_order_id=None, razorpay_payment_id=None, razo
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=30, seconds=600)
+def process_test_payment(token, method="upi", vpa=None):
+    """
+    Simulated test-mode payment for UPI and QR Code.
+    Strictly forbidden in Live mode. Confirms and creates the reconciliation records.
+    """
+    txn = orders.get_txn_by_token(token, for_payment=True)
+    if (txn.environment or "Test") != "Test":
+        frappe.throw(_("Test payment simulation is only available in Test Mode."), client.GatewayDisabled)
+
+    # Ensure Razorpay order exists on transaction
+    txn = orders.ensure_order(txn)
+
+    if method not in ("upi", "qr"):
+        frappe.throw(_("Invalid test payment method: {0}").format(method))
+
+    if method == "upi" and not vpa:
+        frappe.throw(_("Please enter a valid UPI ID."))
+
+    customer = frappe.db.get_value("Customer", txn.customer, ["customer_name", "email_id", "mobile_no"], as_dict=True) if txn.customer else {}
+    details = {
+        "vpa": vpa.strip() if vpa else "test@upi",
+        "email": customer.get("email_id") or "",
+        "contact": customer.get("mobile_no") or "",
+    }
+
+    payments.process_test_method_payment(txn, method, details)
+    return orders.public_context(frappe.get_doc(TXN, txn.name))
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET"])
+@rate_limit(limit=60, seconds=60)
+def get_test_qr_code(token):
+    """
+    Generate scannable UPI QR SVG for test mode.
+    """
+    txn = orders.get_txn_by_token(token)
+    hotel = frappe.get_cached_doc("Hotel Settings")
+    payee_name = (hotel.hotel_name or "Hotel").replace("&", "and")
+    # Generate UPI intent string
+    # e.g., upi://pay?pa=hotel.test@razorpay&pn=Hotel&am=1000.00&cu=INR&tn=HR-2026-0001
+    vpa = "rzptest.hotel@icici"
+    ref = txn.hotel_reservation or txn.sales_invoice or txn.name
+    upi_intent = f"upi://pay?pa={vpa}&pn={payee_name}&am={txn.amount:.2f}&cu={txn.currency or 'INR'}&tn={ref}"
+    qr_svg = _qr_svg(upi_intent)
+    return {"qr_svg": qr_svg, "upi_intent": upi_intent, "amount": txn.amount, "currency": txn.currency}
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=30, seconds=600)
 def report_checkout_event(token, event=None):
     """Checkout reported a failure or was closed. The browser's word is not trusted: we only
     re-read the order from Razorpay."""

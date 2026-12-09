@@ -380,4 +380,252 @@ Object.assign(FrontDeskConsole.prototype, {
         $tab.find(".fd-av-go").on("click", run);
         run();
     },
+
+    // ---------------- OTA RESERVATIONS ----------------
+    render_ota_reservations($tab) {
+        const me = this;
+        this.ota_filters = this.ota_filters || { status: "Pending", channel: "" };
+        const f = this.ota_filters;
+        const statuses = ["Pending", "Accepted", "Rejected", "Error", "All"];
+
+        $tab.html(`
+            <div class="fd-toolbar">
+                <div class="fd-seg">
+                    ${statuses.map((s) => `<button class="fd-seg-btn ${f.status === s ? "active" : ""}" data-st="${s}">${__(s)}</button>`).join("")}
+                </div>
+                <button class="btn btn-default btn-sm fd-ota-sync">${FD.icon("refresh-cw")} ${__("Fetch Feed")}</button>
+                <button class="btn btn-default btn-sm fd-ota-settings">${FD.icon("settings")} ${__("Channex Settings")}</button>
+            </div>
+            <div class="fd-ota-list">${FD.skeleton(4)}</div>
+        `);
+
+        const load = () => {
+            FD.call("hospitality_core.api.channex.get_ota_reservations", { status: f.status, channel: f.channel }).then((res) => {
+                const $l = $tab.find(".fd-ota-list");
+                const rows = (res && res.reservations) || [];
+                const counts = (res && res.counts) || {};
+
+                // Update tab count for pending
+                const $cnt = me.$container.find(`.fd-tab-count[data-count="ota_reservations"]`);
+                if (counts.pending > 0) {
+                    $cnt.text(counts.pending).show();
+                } else {
+                    $cnt.hide();
+                }
+
+                if (!rows.length) {
+                    $l.html(FD.empty(__("No {0} OTA reservations found.", [f.status]), "globe"));
+                    return;
+                }
+
+                $l.html(`
+                    <div class="fd-table-wrap">
+                        <table class="fd-table">
+                            <thead>
+                                <tr>
+                                    <th>${__("OTA Channel")}</th>
+                                    <th>${__("Guest")}</th>
+                                    <th>${__("Room Type")}</th>
+                                    <th>${__("Stay Dates")}</th>
+                                    <th>${__("Amount")}</th>
+                                    <th>${__("OTA Status")}</th>
+                                    <th>${__("Import Status")}</th>
+                                    <th class="text-right">${__("Actions")}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows.map((r) => {
+                                    const status_cls = {
+                                        Pending: "yellow",
+                                        Accepted: "green",
+                                        Rejected: "red",
+                                        Error: "red"
+                                    }[r.import_status] || "blue";
+
+                                    return `
+                                        <tr data-name="${FD.esc(r.name)}">
+                                            <td>
+                                                <div style="font-weight:600;">${FD.esc(r.channel_name || "OTA")}</div>
+                                                <small class="text-muted">ID: ${FD.esc(r.channex_booking_id)}</small>
+                                            </td>
+                                            <td>
+                                                <div><b>${FD.esc(r.guest_name)}</b></div>
+                                                <small class="text-muted">${FD.esc(r.guest_phone || r.guest_email || "")}</small>
+                                            </td>
+                                            <td>
+                                                <div>${FD.esc(r.hotel_room_type || __("Unmapped"))}</div>
+                                                <small class="text-muted">${r.rooms || 1} room(s) · ${r.adults || 1}A ${r.children || 0}C</small>
+                                            </td>
+                                            <td>
+                                                <div>${FD.date(r.check_in_date)} → ${FD.date(r.check_out_date)}</div>
+                                                <small class="text-muted">${r.nights || 1} night(s)</small>
+                                            </td>
+                                            <td>
+                                                <div><b>${FD.money(r.total_amount)}</b></div>
+                                                <small class="text-muted">${FD.esc(r.payment_collection_type || "Hotel")}</small>
+                                            </td>
+                                            <td>
+                                                <span class="indicator-pill ${r.booking_status === 'Cancelled' ? 'red' : 'blue'}">${FD.esc(r.booking_status)}</span>
+                                            </td>
+                                            <td>
+                                                <span class="indicator-pill ${status_cls}">${FD.esc(r.import_status)}</span>
+                                                ${r.hotel_reservation ? `<div style="font-size:11px; margin-top:2px;"><a href="/desk#Form/Hotel%20Reservation/${encodeURIComponent(r.hotel_reservation)}">${FD.esc(r.hotel_reservation)}</a></div>` : ""}
+                                            </td>
+                                            <td class="text-right">
+                                                <button class="btn btn-default btn-xs fd-ota-btn-view" data-name="${FD.esc(r.name)}">${__("Details")}</button>
+                                                ${r.import_status === "Pending" ? `
+                                                    <button class="btn btn-primary btn-xs fd-ota-btn-accept" data-name="${FD.esc(r.name)}">${__("Accept")}</button>
+                                                    <button class="btn btn-danger-light btn-xs fd-ota-btn-reject" data-name="${FD.esc(r.name)}">${__("Reject")}</button>
+                                                ` : ""}
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                `);
+            });
+        };
+
+        $tab.find(".fd-seg-btn").on("click", function () {
+            f.status = $(this).data("st");
+            me.render_ota_reservations($tab.empty().off());
+        });
+
+        $tab.find(".fd-ota-sync").on("click", function () {
+            const $btn = $(this);
+            $btn.prop("disabled", true);
+            FD.call("hospitality_core.api.channex.manual_poll_revisions", {})
+                .then((r) => {
+                    frappe.show_alert({
+                        message: __("Feed polled: {0} revisions processed", [(r && r.processed) || 0]),
+                        indicator: "blue"
+                    });
+                    load();
+                })
+                .finally(() => $btn.prop("disabled", false));
+        });
+
+        $tab.find(".fd-ota-settings").on("click", () => {
+            frappe.set_route("Form", "Hotel Channex Settings");
+        });
+
+        $tab.on("click", ".fd-ota-btn-view", function () {
+            const name = $(this).data("name");
+            me.dialog_ota_reservation_details(name, () => load());
+        });
+
+        $tab.on("click", ".fd-ota-btn-accept", function () {
+            const name = $(this).data("name");
+            frappe.confirm(
+                __("Accept this OTA reservation and create an ERPNext Hotel Reservation?"),
+                () => {
+                    FD.call("hospitality_core.api.channex.accept_ota_reservation", { ota_reservation_name: name })
+                        .then((r) => {
+                            frappe.show_alert({
+                                message: __("Hotel Reservation {0} created!", [r.reservation]),
+                                indicator: "green"
+                            });
+                            load();
+                        });
+                }
+            );
+        });
+
+        $tab.on("click", ".fd-ota-btn-reject", function () {
+            const name = $(this).data("name");
+            frappe.prompt([
+                { fieldname: "reason", fieldtype: "Small Text", label: __("Reason for Rejection"), reqd: 1 }
+            ], (v) => {
+                FD.call("hospitality_core.api.channex.reject_ota_reservation", { ota_reservation_name: name, reason: v.reason })
+                    .then(() => {
+                        frappe.show_alert({ message: __("Reservation rejected."), indicator: "orange" });
+                        load();
+                    });
+            }, __("Reject OTA Reservation"), __("Confirm Reject"));
+        });
+
+        load();
+    },
+
+    dialog_ota_reservation_details(name, on_change) {
+        const me = this;
+        frappe.db.get_doc("OTA Reservation", name).then((doc) => {
+            const d = new frappe.ui.Dialog({
+                title: __("OTA Reservation Details: {0}", [doc.name]),
+                size: "large",
+                fields: [
+                    { fieldtype: "HTML", fieldname: "details_html" }
+                ],
+                primary_action_label: doc.import_status === "Pending" ? __("Accept Reservation") : null,
+                primary_action: () => {
+                    d.hide();
+                    FD.call("hospitality_core.api.channex.accept_ota_reservation", { ota_reservation_name: doc.name })
+                        .then((r) => {
+                            frappe.show_alert({ message: __("Created {0}", [r.reservation]), indicator: "green" });
+                            if (on_change) on_change();
+                        });
+                }
+            });
+
+            d.get_field("details_html").$wrapper.html(`
+                <div style="font-size:13px; line-height:1.6;">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <p><b>${__("OTA Channel")}:</b> ${FD.esc(doc.channel_name || "OTA")}</p>
+                            <p><b>${__("Channex Booking ID")}:</b> ${FD.esc(doc.channex_booking_id)}</p>
+                            <p><b>${__("Booking Status")}:</b> <span class="indicator-pill blue">${FD.esc(doc.booking_status)}</span></p>
+                            <p><b>${__("Import Status")}:</b> <span class="indicator-pill green">${FD.esc(doc.import_status)}</span></p>
+                            ${doc.hotel_reservation ? `<p><b>${__("Hotel Reservation")}:</b> <a href="/desk#Form/Hotel%20Reservation/${encodeURIComponent(doc.hotel_reservation)}" target="_blank">${FD.esc(doc.hotel_reservation)}</a></p>` : ""}
+                        </div>
+                        <div class="col-xs-6">
+                            <p><b>${__("Guest Name")}:</b> ${FD.esc(doc.guest_name)}</p>
+                            <p><b>${__("Email")}:</b> ${FD.esc(doc.guest_email || "—")}</p>
+                            <p><b>${__("Phone")}:</b> ${FD.esc(doc.guest_phone || "—")}</p>
+                            <p><b>${__("Total Amount")}:</b> ${FD.money(doc.total_amount)} (${FD.esc(doc.currency)})</p>
+                            <p><b>${__("Payment Type")}:</b> ${FD.esc(doc.payment_collection_type || "Hotel")}</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <p><b>${__("Dates")}:</b> ${FD.date(doc.check_in_date)} → ${FD.date(doc.check_out_date)} (${doc.nights} nights)</p>
+                            <p><b>${__("Channex Room Type")}:</b> ${FD.esc(doc.channex_room_type_id || "—")}</p>
+                            <p><b>${__("Mapped Hotel Room Type")}:</b> <b>${FD.esc(doc.hotel_room_type || "Not Mapped")}</b></p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p><b>${__("Rooms")}:</b> ${doc.rooms || 1}</p>
+                            <p><b>${__("Occupancy")}:</b> ${doc.adults || 1} Adults, ${doc.children || 0} Children</p>
+                            <p><b>${__("Special Requests")}:</b> ${FD.esc(doc.special_requests || "None")}</p>
+                        </div>
+                    </div>
+                    ${doc.raw_payload ? `
+                        <hr>
+                        <details>
+                            <summary style="cursor:pointer; font-weight:600;">${__("View Raw API Payload")}</summary>
+                            <pre style="max-height:220px; overflow:auto; margin-top:8px; font-size:11px;">${FD.esc(doc.raw_payload)}</pre>
+                        </details>
+                    ` : ""}
+                </div>
+            `);
+
+            if (doc.import_status === "Pending") {
+                d.add_custom_action(__("Reject"), () => {
+                    frappe.prompt([
+                        { fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1 }
+                    ], (v) => {
+                        d.hide();
+                        FD.call("hospitality_core.api.channex.reject_ota_reservation", { ota_reservation_name: doc.name, reason: v.reason })
+                            .then(() => {
+                                frappe.show_alert({ message: __("Reservation rejected."), indicator: "orange" });
+                                if (on_change) on_change();
+                            });
+                    });
+                }, "btn-danger-light");
+            }
+
+            d.show();
+        });
+    },
 });

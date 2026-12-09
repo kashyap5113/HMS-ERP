@@ -1,0 +1,328 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-11-23 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "import_status",
+  "booking_status",
+  "channel_name",
+  "company",
+  "column_break_ids",
+  "channex_booking_id",
+  "revision_id",
+  "channex_property_id",
+  "hotel_reservation",
+  "section_stay",
+  "check_in_date",
+  "check_out_date",
+  "nights",
+  "column_break_stay",
+  "channex_room_type_id",
+  "hotel_room_type",
+  "rooms",
+  "adults",
+  "children",
+  "section_guest",
+  "guest_name",
+  "guest_email",
+  "guest_phone",
+  "column_break_financials",
+  "total_amount",
+  "currency",
+  "payment_collection_type",
+  "section_requests",
+  "special_requests",
+  "error_message",
+  "section_audit",
+  "accepted_by",
+  "accepted_on",
+  "rejected_by",
+  "rejected_on",
+  "rejection_reason",
+  "section_payload",
+  "raw_payload"
+ ],
+ "fields": [
+  {
+   "default": "OTA-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "no_copy": 1,
+   "options": "OTA-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "import_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Import Status",
+   "options": "Pending\nAccepted\nRejected\nError",
+   "reqd": 1
+  },
+  {
+   "default": "New",
+   "fieldname": "booking_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Booking Status",
+   "options": "New\nModified\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "channel_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "OTA Channel"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "column_break_ids",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channex_booking_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Channex Booking ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revision_id",
+   "fieldtype": "Data",
+   "label": "Revision ID"
+  },
+  {
+   "fieldname": "channex_property_id",
+   "fieldtype": "Data",
+   "label": "Channex Property ID"
+  },
+  {
+   "fieldname": "hotel_reservation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Hotel Reservation",
+   "options": "Hotel Reservation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_stay",
+   "fieldtype": "Section Break",
+   "label": "Stay & Room Details"
+  },
+  {
+   "fieldname": "check_in_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Check-in Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "check_out_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Check-out Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nights",
+   "fieldtype": "Int",
+   "label": "Nights",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_stay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "channex_room_type_id",
+   "fieldtype": "Data",
+   "label": "Channex Room Type ID"
+  },
+  {
+   "fieldname": "hotel_room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Mapped Hotel Room Type",
+   "options": "Hotel Room Type"
+  },
+  {
+   "default": "1",
+   "fieldname": "rooms",
+   "fieldtype": "Int",
+   "label": "Number of Rooms"
+  },
+  {
+   "default": "1",
+   "fieldname": "adults",
+   "fieldtype": "Int",
+   "label": "Adults"
+  },
+  {
+   "default": "0",
+   "fieldname": "children",
+   "fieldtype": "Int",
+   "label": "Children"
+  },
+  {
+   "fieldname": "section_guest",
+   "fieldtype": "Section Break",
+   "label": "Guest Information & Financials"
+  },
+  {
+   "fieldname": "guest_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Guest Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "guest_email",
+   "fieldtype": "Data",
+   "label": "Guest Email"
+  },
+  {
+   "fieldname": "guest_phone",
+   "fieldtype": "Data",
+   "label": "Guest Phone"
+  },
+  {
+   "fieldname": "column_break_financials",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "options": "currency"
+  },
+  {
+   "default": "INR",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "payment_collection_type",
+   "fieldtype": "Data",
+   "label": "Payment Collection Type",
+   "description": "e.g. hotel, channel, virtual_card"
+  },
+  {
+   "fieldname": "section_requests",
+   "fieldtype": "Section Break",
+   "label": "Special Requests & Diagnostics"
+  },
+  {
+   "fieldname": "special_requests",
+   "fieldtype": "Small Text",
+   "label": "Special Requests"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_audit",
+   "fieldtype": "Section Break",
+   "label": "Action & Audit Trail"
+  },
+  {
+   "fieldname": "accepted_by",
+   "fieldtype": "Link",
+   "label": "Accepted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "accepted_on",
+   "fieldtype": "Datetime",
+   "label": "Accepted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_by",
+   "fieldtype": "Link",
+   "label": "Rejected By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejected_on",
+   "fieldtype": "Datetime",
+   "label": "Rejected On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_payload",
+   "fieldtype": "Section Break",
+   "label": "Raw API Payload"
+  },
+  {
+   "fieldname": "raw_payload",
+   "fieldtype": "Code",
+   "label": "Raw Payload (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-23 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "OTA Reservation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Hospitality Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Hospitality User",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "guest_name"
+}

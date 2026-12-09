@@ -1,0 +1,383 @@
+/* ===== Hotel booking web page — every rule is scoped to #hotel-booking-app ===== */
+#hotel-booking-app {
+  --hb-primary: #0a6cff;
+  --hb-primary-dark: #0052cc;
+  --hb-primary-soft: #e8f1ff;
+  --hb-text: #1a2233;
+  --hb-muted: #5f6b7c;
+  --hb-line: #e3e8ef;
+  --hb-grey: #f4f6f9;
+  --hb-white: #ffffff;
+  --hb-success: #0f8a5f;
+  --hb-success-soft: #e6f6ef;
+  --hb-danger: #c62828;
+  --hb-warn-soft: #fff6e0;
+  --hb-star: #f5a623;
+  --hb-radius: 16px;
+  --hb-radius-sm: 10px;
+  --hb-shadow: 0 2px 6px rgba(16, 24, 40, .06), 0 10px 30px rgba(16, 24, 40, .08);
+  --hb-shadow-sm: 0 1px 3px rgba(16, 24, 40, .08);
+  --hb-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--hb-font);
+  color: var(--hb-text);
+  background: var(--hb-white);
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+#hotel-booking-app *, #hotel-booking-app *::before, #hotel-booking-app *::after { box-sizing: border-box; }
+#hotel-booking-app img { max-width: 100%; display: block; }
+#hotel-booking-app a { color: inherit; text-decoration: none; }
+#hotel-booking-app button { font: inherit; cursor: pointer; }
+#hotel-booking-app input, #hotel-booking-app select, #hotel-booking-app textarea { font: inherit; color: inherit; }
+#hotel-booking-app h1, #hotel-booking-app h2, #hotel-booking-app h3, #hotel-booking-app h4 { margin: 0; line-height: 1.2; font-weight: 700; }
+#hotel-booking-app p { margin: 0; }
+#hotel-booking-app ul { margin: 0; padding: 0; list-style: none; }
+#hotel-booking-app fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#hotel-booking-app [hidden] { display: none !important; }
+#hotel-booking-app :focus-visible { outline: 3px solid rgba(10, 108, 255, .45); outline-offset: 2px; }
+
+#hotel-booking-app .hotel-container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+#hotel-booking-app .hotel-section { padding: 72px 0; }
+#hotel-booking-app .hotel-section--grey { background: var(--hb-grey); }
+#hotel-booking-app .hotel-section__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+#hotel-booking-app .hotel-eyebrow { color: var(--hb-primary); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+#hotel-booking-app .hotel-h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; margin-bottom: 20px; }
+#hotel-booking-app .hotel-section__head .hotel-h2 { margin-bottom: 0; }
+#hotel-booking-app .hotel-h3 { font-size: 19px; margin-bottom: 14px; }
+#hotel-booking-app .hotel-link { color: var(--hb-primary); font-weight: 600; background: none; border: 0; padding: 0; }
+#hotel-booking-app .hotel-link:hover { text-decoration: underline; }
+#hotel-booking-app .hotel-muted { color: var(--hb-muted); }
+
+/* Buttons */
+#hotel-booking-app .hotel-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 15px; transition: background .15s, box-shadow .15s, transform .05s; white-space: nowrap; }
+#hotel-booking-app .hotel-btn:active { transform: translateY(1px); }
+#hotel-booking-app .hotel-btn--primary { background: var(--hb-primary); color: #fff; box-shadow: 0 6px 16px rgba(10, 108, 255, .28); }
+#hotel-booking-app .hotel-btn--primary:hover { background: var(--hb-primary-dark); }
+#hotel-booking-app .hotel-btn--ghost { background: #fff; color: var(--hb-primary); border-color: var(--hb-primary); }
+#hotel-booking-app .hotel-btn--ghost:hover { background: var(--hb-primary-soft); }
+#hotel-booking-app .hotel-btn--sm { padding: 8px 16px; font-size: 14px; }
+#hotel-booking-app .hotel-btn--lg { padding: 15px 30px; font-size: 16px; }
+#hotel-booking-app .hotel-btn--block { width: 100%; }
+#hotel-booking-app .hotel-btn[disabled] { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+/* Header */
+#hotel-booking-app .hotel-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hb-line); }
+#hotel-booking-app .hotel-header__inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+#hotel-booking-app .hotel-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
+#hotel-booking-app .hotel-brand__logo { height: 38px; width: auto; border-radius: 8px; }
+#hotel-booking-app .hotel-nav { display: flex; align-items: center; gap: 6px; }
+#hotel-booking-app .hotel-nav__link { padding: 8px 12px; border-radius: 8px; color: var(--hb-muted); font-weight: 500; font-size: 15px; }
+#hotel-booking-app .hotel-nav__link:hover, #hotel-booking-app .hotel-nav__link.is-active { color: var(--hb-text); background: var(--hb-grey); }
+#hotel-booking-app .hotel-nav__login { margin-right: 6px; }
+#hotel-booking-app .hotel-nav-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--hb-line); background: #fff; border-radius: 10px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+#hotel-booking-app .hotel-nav-toggle span { width: 20px; height: 2px; background: var(--hb-text); border-radius: 2px; transition: transform .2s, opacity .2s; }
+#hotel-booking-app .hotel-nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#hotel-booking-app .hotel-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+#hotel-booking-app .hotel-nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+#hotel-booking-app .hotel-demo-banner { background: var(--hb-warn-soft); color: #7a5300; font-size: 14px; text-align: center; padding: 8px 16px; border-bottom: 1px solid #f3dfa8; }
+
+/* Hero */
+#hotel-booking-app .hotel-hero { position: relative; min-height: 560px; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #24324a; }
+#hotel-booking-app .hotel-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: -webkit-optimize-contrast; }
+#hotel-booking-app .hotel-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 15, 30, .05) 0%, rgba(8, 15, 30, .2) 50%, rgba(8, 15, 30, .65) 100%); }
+#hotel-booking-app .hotel-hero__content { position: relative; padding-bottom: 120px; padding-top: 80px; text-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+#hotel-booking-app .hotel-hero__title { color: #ffffff !important; font-size: clamp(34px, 5.5vw, 60px); letter-spacing: -.03em; margin: 10px 0 8px; max-width: 760px; }
+#hotel-booking-app .hotel-hero__loc { font-size: 17px; opacity: .92; display: flex; align-items: center; gap: 6px; }
+#hotel-booking-app .hotel-hero__desc { max-width: 620px; margin: 14px 0 26px; font-size: 17px; opacity: .92; }
+#hotel-booking-app .hotel-stars { display: inline-flex; gap: 2px; color: var(--hb-star); }
+#hotel-booking-app .hotel-stars svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* Search */
+#hotel-booking-app .hotel-search { position: relative; z-index: 5; margin-top: -64px; background: #fff; border-radius: var(--hb-radius); box-shadow: var(--hb-shadow); padding: 14px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr auto; gap: 8px; align-items: stretch; }
+#hotel-booking-app .hotel-search__field { position: relative; border: 1px solid var(--hb-line); border-radius: var(--hb-radius-sm); padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+#hotel-booking-app .hotel-search__field:focus-within { border-color: var(--hb-primary); box-shadow: 0 0 0 3px var(--hb-primary-soft); }
+#hotel-booking-app .hotel-search__field label { font-size: 12px; font-weight: 600; color: var(--hb-muted); text-transform: uppercase; letter-spacing: .05em; }
+#hotel-booking-app .hotel-search__field input { border: 0; outline: 0; padding: 2px 0 0; font-size: 16px; font-weight: 600; background: transparent; width: 100%; min-width: 0; }
+#hotel-booking-app .hotel-search__submit { border-radius: var(--hb-radius-sm); padding: 0 34px; font-size: 17px; }
+#hotel-booking-app .hotel-search__error { grid-column: 1 / -1; color: var(--hb-danger); font-size: 14px; padding: 0 4px; }
+#hotel-booking-app .hotel-guests-btn { border: 0; background: none; padding: 2px 0 0; text-align: left; font-weight: 600; font-size: 16px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hotel-booking-app .hotel-guests-pop { position: absolute; top: calc(100% + 8px); right: 0; width: 300px; max-width: calc(100vw - 32px); background: #fff; border-radius: var(--hb-radius); box-shadow: var(--hb-shadow); border: 1px solid var(--hb-line); padding: 16px; z-index: 20; }
+#hotel-booking-app .hotel-counter { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--hb-line); }
+#hotel-booking-app .hotel-counter:last-of-type { margin-bottom: 14px; }
+#hotel-booking-app .hotel-counter small { display: block; color: var(--hb-muted); font-size: 13px; }
+#hotel-booking-app .hotel-counter__ctl { display: flex; align-items: center; gap: 12px; }
+#hotel-booking-app .hotel-counter__ctl button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hb-primary); background: #fff; color: var(--hb-primary); font-size: 20px; line-height: 1; }
+#hotel-booking-app .hotel-counter__ctl button:disabled { border-color: var(--hb-line); color: #b6bfcc; cursor: not-allowed; }
+#hotel-booking-app .hotel-counter__ctl output { min-width: 20px; text-align: center; font-weight: 700; }
+
+/* Overview */
+#hotel-booking-app .hotel-overview { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+#hotel-booking-app .hotel-rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--hb-muted); }
+#hotel-booking-app .hotel-rich { color: #3a4556; }
+#hotel-booking-app .hotel-rich p + p { margin-top: 12px; }
+#hotel-booking-app .hotel-contact-list { margin-top: 24px; display: grid; gap: 10px; }
+#hotel-booking-app .hotel-contact-list li { display: flex; gap: 10px; align-items: flex-start; }
+#hotel-booking-app .hotel-contact-list svg { width: 20px; height: 20px; flex: none; color: var(--hb-primary); margin-top: 2px; }
+#hotel-booking-app .hotel-contact-list a:hover { color: var(--hb-primary); }
+#hotel-booking-app .hotel-overview__photos { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; height: 440px; }
+#hotel-booking-app .hotel-overview__photos button { border: 0; padding: 0; border-radius: var(--hb-radius); overflow: hidden; background: var(--hb-grey); }
+#hotel-booking-app .hotel-overview__photos button:first-child { grid-row: 1 / 3; }
+#hotel-booking-app .hotel-overview__photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+#hotel-booking-app .hotel-overview__photos button:hover img { transform: scale(1.04); }
+
+/* Amenities */
+#hotel-booking-app .hotel-amenity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+#hotel-booking-app .hotel-amenity-grid li { background: #fff; border-radius: var(--hb-radius); padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; box-shadow: var(--hb-shadow-sm); font-weight: 600; font-size: 15px; }
+#hotel-booking-app .hotel-amenity-grid .hotel-icon-wrap { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--hb-primary-soft); color: var(--hb-primary); }
+#hotel-booking-app .hotel-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Room cards */
+#hotel-booking-app .hotel-room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+#hotel-booking-app .hotel-room-card { background: #fff; border-radius: var(--hb-radius); overflow: hidden; box-shadow: var(--hb-shadow); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+#hotel-booking-app .hotel-room-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(16, 24, 40, .08), 0 18px 40px rgba(16, 24, 40, .12); }
+#hotel-booking-app .hotel-room-card__media { position: relative; aspect-ratio: 4 / 3; background: var(--hb-grey); overflow: hidden; }
+#hotel-booking-app .hotel-room-card__media img { width: 100%; height: 100%; object-fit: cover; }
+#hotel-booking-app .hotel-room-card__badge { position: absolute; top: 12px; left: 12px; background: rgba(255, 255, 255, .95); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+#hotel-booking-app .hotel-room-card__body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+#hotel-booking-app .hotel-room-card__title { font-size: 20px; }
+#hotel-booking-app .hotel-room-card__desc { color: var(--hb-muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#hotel-booking-app .hotel-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: #3a4556; }
+#hotel-booking-app .hotel-facts span { display: inline-flex; align-items: center; gap: 6px; }
+#hotel-booking-app .hotel-facts .hotel-icon { width: 17px; height: 17px; color: var(--hb-muted); }
+#hotel-booking-app .hotel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#hotel-booking-app .hotel-chip { background: var(--hb-grey); border-radius: 999px; padding: 4px 10px; font-size: 13px; color: #3a4556; display: inline-flex; align-items: center; gap: 5px; }
+#hotel-booking-app .hotel-chip .hotel-icon { width: 14px; height: 14px; }
+#hotel-booking-app .hotel-chip--ok { background: var(--hb-success-soft); color: var(--hb-success); }
+#hotel-booking-app .hotel-chip--no { background: #fdecec; color: var(--hb-danger); }
+#hotel-booking-app .hotel-room-card__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--hb-line); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+#hotel-booking-app .hotel-price small { display: block; color: var(--hb-muted); font-size: 12px; }
+#hotel-booking-app .hotel-price strong { font-size: 22px; letter-spacing: -.02em; }
+#hotel-booking-app .hotel-price span { color: var(--hb-muted); font-size: 13px; }
+#hotel-booking-app .hotel-price--na { color: var(--hb-muted); font-size: 14px; }
+
+/* Gallery */
+#hotel-booking-app .hotel-gallery { display: grid; gap: 12px; }
+#hotel-booking-app .hotel-gallery__main { position: relative; border: 0; padding: 0; border-radius: var(--hb-radius); overflow: hidden; aspect-ratio: 16 / 8; background: var(--hb-grey); width: 100%; }
+#hotel-booking-app .hotel-gallery__main img { width: 100%; height: 100%; object-fit: cover; }
+#hotel-booking-app .hotel-gallery__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(0, 0, 0, .65)); color: #fff; text-align: left; font-weight: 500; }
+#hotel-booking-app .hotel-gallery__count { position: absolute; top: 14px; right: 14px; background: rgba(0, 0, 0, .55); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; }
+#hotel-booking-app .hotel-gallery__thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+#hotel-booking-app .hotel-gallery__thumb { flex: 0 0 120px; height: 80px; border-radius: var(--hb-radius-sm); overflow: hidden; border: 3px solid transparent; padding: 0; background: var(--hb-grey); scroll-snap-align: start; opacity: .75; }
+#hotel-booking-app .hotel-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+#hotel-booking-app .hotel-gallery__thumb.is-active { border-color: var(--hb-primary); opacity: 1; }
+#hotel-booking-app .hotel-gallery__thumb:hover { opacity: 1; }
+
+/* Results */
+#hotel-booking-app .hotel-results-bar { background: var(--hb-grey); border-bottom: 1px solid var(--hb-line); }
+#hotel-booking-app .hotel-results-bar__inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+#hotel-booking-app .hotel-results-bar__inner span { color: var(--hb-muted); margin-left: 10px; }
+#hotel-booking-app .hotel-results { display: grid; grid-template-columns: 270px 1fr; gap: 28px; padding-top: 28px; padding-bottom: 72px; align-items: start; }
+#hotel-booking-app .hotel-filter-toggle { display: none; }
+#hotel-booking-app .hotel-filters { position: sticky; top: 88px; background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius); padding: 20px; display: grid; gap: 22px; }
+#hotel-booking-app .hotel-filters__head { display: flex; justify-content: space-between; align-items: center; }
+#hotel-booking-app .hotel-filters__head h3 { font-size: 18px; }
+#hotel-booking-app .hotel-filter legend { font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+#hotel-booking-app .hotel-filter input[type="range"] { width: 100%; accent-color: var(--hb-primary); }
+#hotel-booking-app .hotel-filter output { font-size: 14px; color: var(--hb-muted); }
+#hotel-booking-app .hotel-check { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 4px 0; cursor: pointer; }
+#hotel-booking-app .hotel-check input { width: 18px; height: 18px; accent-color: var(--hb-primary); flex: none; }
+#hotel-booking-app .hotel-results__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+#hotel-booking-app .hotel-results__top p { font-weight: 600; }
+#hotel-booking-app .hotel-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--hb-muted); }
+#hotel-booking-app .hotel-sort select { border: 1px solid var(--hb-line); border-radius: var(--hb-radius-sm); padding: 8px 12px; background: #fff; color: var(--hb-text); }
+#hotel-booking-app .hotel-results__cards { display: grid; gap: 20px; }
+#hotel-booking-app .hotel-result { background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius); overflow: hidden; display: grid; grid-template-columns: 300px 1fr; box-shadow: var(--hb-shadow-sm); }
+#hotel-booking-app .hotel-result__media { position: relative; background: var(--hb-grey); min-height: 220px; border: 0; padding: 0; }
+#hotel-booking-app .hotel-result__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hotel-booking-app .hotel-result__body { padding: 20px; display: grid; gap: 12px; align-content: start; }
+#hotel-booking-app .hotel-result__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+#hotel-booking-app .hotel-result__rates { display: grid; gap: 10px; }
+#hotel-booking-app .hotel-empty { text-align: center; background: var(--hb-grey); padding: 48px 20px; border-radius: var(--hb-radius); color: var(--hb-muted); }
+#hotel-booking-app .hotel-empty strong { display: block; color: var(--hb-text); font-size: 18px; margin-bottom: 6px; }
+
+/* Rate plans */
+#hotel-booking-app .hotel-rate { border: 1px solid var(--hb-line); border-radius: var(--hb-radius-sm); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; background: #fff; }
+#hotel-booking-app .hotel-rate:hover { border-color: #b8d2ff; }
+#hotel-booking-app .hotel-rate__name { font-weight: 700; }
+#hotel-booking-app .hotel-rate__meta { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1; }
+#hotel-booking-app .hotel-rate__policy { grid-column: 1 / -1; color: var(--hb-muted); font-size: 13px; }
+#hotel-booking-app .hotel-rate__price { grid-row: 1 / 3; grid-column: 2; text-align: right; display: grid; gap: 6px; justify-items: end; }
+#hotel-booking-app .hotel-rate__price s { color: var(--hb-muted); font-size: 13px; }
+#hotel-booking-app .hotel-rate__price strong { font-size: 20px; }
+#hotel-booking-app .hotel-rate__price small { color: var(--hb-muted); font-size: 12px; }
+
+/* Room details */
+#hotel-booking-app .hotel-back { display: inline-block; margin: 22px 0 16px; }
+#hotel-booking-app .hotel-room-detail { display: grid; grid-template-columns: 1fr 400px; gap: 40px; padding: 32px 0 80px; align-items: start; }
+#hotel-booking-app .hotel-room-detail__main h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.02em; margin-bottom: 10px; }
+#hotel-booking-app .hotel-room-detail__side { position: sticky; top: 88px; background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius); padding: 20px; box-shadow: var(--hb-shadow); }
+#hotel-booking-app .hotel-rate-list { display: grid; gap: 12px; }
+#hotel-booking-app .hotel-block { padding: 24px 0; border-top: 1px solid var(--hb-line); }
+#hotel-booking-app .hotel-block:first-of-type { border-top: 0; }
+#hotel-booking-app .hotel-spec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+#hotel-booking-app .hotel-spec { background: var(--hb-grey); border-radius: var(--hb-radius-sm); padding: 14px; display: flex; gap: 10px; align-items: center; }
+#hotel-booking-app .hotel-spec .hotel-icon { color: var(--hb-primary); }
+#hotel-booking-app .hotel-spec small { display: block; color: var(--hb-muted); font-size: 12px; }
+#hotel-booking-app .hotel-spec strong { font-size: 15px; }
+#hotel-booking-app .hotel-list-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 20px; }
+#hotel-booking-app .hotel-list-check li { display: flex; gap: 10px; align-items: center; }
+#hotel-booking-app .hotel-list-check li.is-off { color: var(--hb-muted); text-decoration: line-through; }
+#hotel-booking-app .hotel-list-check .hotel-icon { color: var(--hb-primary); }
+#hotel-booking-app .hotel-highlights li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+#hotel-booking-app .hotel-highlights li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--hb-primary); }
+#hotel-booking-app .hotel-policy-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+#hotel-booking-app .hotel-policy-grid li { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+#hotel-booking-app .hotel-note { background: var(--hb-grey); border-radius: var(--hb-radius-sm); padding: 14px 16px; margin-top: 12px; font-size: 15px; }
+#hotel-booking-app .hotel-note strong { display: block; margin-bottom: 4px; }
+#hotel-booking-app .hotel-sticky-cta { display: none; }
+
+/* Booking */
+#hotel-booking-app .hotel-booking { display: grid; grid-template-columns: 1fr 380px; gap: 40px; padding-bottom: 80px; align-items: start; }
+#hotel-booking-app .hotel-form { background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius); padding: 28px; display: grid; gap: 18px; }
+#hotel-booking-app .hotel-form__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+#hotel-booking-app .hotel-form__grid label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: #3a4556; }
+#hotel-booking-app .hotel-form__full { grid-column: 1 / -1; }
+#hotel-booking-app .hotel-form input:not([type="checkbox"]):not([type="radio"]), #hotel-booking-app .hotel-form textarea { border: 1px solid #cfd7e2; border-radius: var(--hb-radius-sm); padding: 11px 14px; font-weight: 400; background: #fff; width: 100%; }
+#hotel-booking-app .hotel-form input:focus, #hotel-booking-app .hotel-form textarea:focus { outline: 0; border-color: var(--hb-primary); box-shadow: 0 0 0 3px var(--hb-primary-soft); }
+#hotel-booking-app .hotel-form input.is-invalid { border-color: var(--hb-danger); }
+#hotel-booking-app .hotel-form__error { color: var(--hb-danger); font-size: 14px; }
+#hotel-booking-app .hotel-booking__summary { position: sticky; top: 88px; background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius); box-shadow: var(--hb-shadow); overflow: hidden; margin-top: 60px; }
+#hotel-booking-app .hotel-summary__img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: var(--hb-grey); }
+#hotel-booking-app .hotel-summary__body { padding: 20px; display: grid; gap: 12px; }
+#hotel-booking-app .hotel-summary__row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+#hotel-booking-app .hotel-summary__row span:first-child { color: var(--hb-muted); }
+#hotel-booking-app .hotel-summary__total { border-top: 1px solid var(--hb-line); padding-top: 12px; font-size: 18px; font-weight: 700; }
+#hotel-booking-app .hotel-summary__total span:first-child { color: var(--hb-text); }
+#hotel-booking-app .hotel-summary__note { font-size: 12px; color: var(--hb-muted); }
+#hotel-booking-app .hotel-result-panel { margin-top: 20px; border-radius: var(--hb-radius); padding: 24px; }
+#hotel-booking-app .hotel-result-panel h3 { margin-bottom: 8px; }
+#hotel-booking-app .hotel-result-panel--warn { background: var(--hb-warn-soft); border: 1px solid #f3dfa8; }
+#hotel-booking-app .hotel-result-panel--ok { background: var(--hb-success-soft); border: 1px solid #b8e5d2; }
+#hotel-booking-app .hotel-result-panel--err { background: #fdecec; border: 1px solid #f5c2c2; }
+
+/* Footer */
+#hotel-booking-app .hotel-footer { background: #0f1b2d; color: #c7d0dd; padding: 56px 0 24px; }
+#hotel-booking-app .hotel-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+#hotel-booking-app .hotel-footer__title { color: #fff; font-size: 22px; margin-bottom: 10px; }
+#hotel-booking-app .hotel-footer h4 { color: #fff; font-size: 15px; margin-bottom: 12px; }
+#hotel-booking-app .hotel-footer li { margin-bottom: 8px; }
+#hotel-booking-app .hotel-footer a:hover { color: #fff; }
+#hotel-booking-app .hotel-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 36px; padding-top: 20px; }
+
+/* Lightbox */
+#hotel-booking-app .hotel-lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(5, 10, 20, .94); display: flex; align-items: center; justify-content: center; padding: 24px 72px; }
+#hotel-booking-app .hotel-lightbox__fig { margin: 0; max-width: 1200px; width: 100%; text-align: center; }
+#hotel-booking-app .hotel-lightbox__fig img { max-height: 80vh; width: auto; margin: 0 auto; border-radius: 8px; object-fit: contain; }
+#hotel-booking-app .hotel-lightbox__fig figcaption { color: #e3e8ef; margin-top: 14px; }
+#hotel-booking-app .hotel-lightbox__close { position: absolute; top: 16px; right: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font-size: 30px; line-height: 1; }
+#hotel-booking-app .hotel-lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .12); color: #fff; font-size: 34px; line-height: 1; }
+#hotel-booking-app .hotel-lightbox__nav:hover, #hotel-booking-app .hotel-lightbox__close:hover { background: rgba(255, 255, 255, .25); }
+#hotel-booking-app .hotel-lightbox__nav--prev { left: 14px; }
+#hotel-booking-app .hotel-lightbox__nav--next { right: 14px; }
+
+#hotel-booking-app .hotel-loading { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f1b2d; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 100; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  #hotel-booking-app .hotel-search { grid-template-columns: 1fr 1fr 1fr; }
+  #hotel-booking-app .hotel-search__field--dest { grid-column: 1 / -1; }
+  #hotel-booking-app .hotel-search__submit { padding: 14px; }
+  #hotel-booking-app .hotel-room-grid { grid-template-columns: repeat(2, 1fr); }
+  #hotel-booking-app .hotel-room-detail { grid-template-columns: 1fr 340px; gap: 28px; }
+  #hotel-booking-app .hotel-booking { grid-template-columns: 1fr 320px; gap: 28px; }
+  #hotel-booking-app .hotel-result { grid-template-columns: 240px 1fr; }
+}
+
+@media (max-width: 900px) {
+  #hotel-booking-app .hotel-nav-toggle { display: flex; }
+  #hotel-booking-app .hotel-nav { position: absolute; top: 68px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 12px 16px 20px; gap: 4px; border-bottom: 1px solid var(--hb-line); box-shadow: var(--hb-shadow); display: none; }
+  #hotel-booking-app .hotel-nav.is-open { display: flex; }
+  #hotel-booking-app .hotel-nav__link { padding: 13px 12px; font-size: 16px; }
+  #hotel-booking-app .hotel-nav .hotel-btn { margin-top: 8px; padding: 13px; }
+  #hotel-booking-app .hotel-overview { grid-template-columns: 1fr; gap: 32px; }
+  #hotel-booking-app .hotel-overview__photos { height: 340px; }
+  #hotel-booking-app .hotel-results { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-filter-toggle { display: inline-flex; justify-self: start; }
+  #hotel-booking-app .hotel-filters { position: static; display: none; }
+  #hotel-booking-app .hotel-filters.is-open { display: grid; }
+  #hotel-booking-app .hotel-room-detail { grid-template-columns: 1fr; padding-bottom: 110px; }
+  #hotel-booking-app .hotel-room-detail__side { position: static; }
+  #hotel-booking-app .hotel-sticky-cta:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid var(--hb-line); box-shadow: 0 -6px 20px rgba(16, 24, 40, .08); padding: 12px 16px; justify-content: space-between; align-items: center; }
+  #hotel-booking-app .hotel-sticky-cta strong { font-size: 20px; }
+  #hotel-booking-app .hotel-booking { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-booking__summary { position: static; margin-top: 0; order: -1; }
+  #hotel-booking-app .hotel-footer__grid { grid-template-columns: 1fr 1fr; }
+  #hotel-booking-app .hotel-footer__grid > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  #hotel-booking-app .hotel-container { padding: 0 16px; }
+  #hotel-booking-app .hotel-section { padding: 52px 0; }
+  #hotel-booking-app .hotel-hero { min-height: 480px; }
+  #hotel-booking-app .hotel-hero__content { padding-bottom: 96px; }
+  #hotel-booking-app .hotel-search { grid-template-columns: 1fr 1fr; margin-top: -56px; padding: 12px; }
+  #hotel-booking-app .hotel-search__field--guests, #hotel-booking-app .hotel-search__submit { grid-column: 1 / -1; }
+  #hotel-booking-app .hotel-guests-pop { left: 0; right: auto; width: 100%; }
+  #hotel-booking-app .hotel-room-grid { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-section__head { flex-direction: column; align-items: flex-start; }
+  #hotel-booking-app .hotel-overview__photos { height: 260px; }
+  #hotel-booking-app .hotel-result { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-result__media { min-height: 0; aspect-ratio: 16 / 10; }
+  #hotel-booking-app .hotel-result__head { flex-direction: column; }
+  #hotel-booking-app .hotel-rate { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-rate__price { grid-row: auto; grid-column: 1; text-align: left; justify-items: start; grid-template-columns: auto auto; align-items: center; justify-content: space-between; }
+  #hotel-booking-app .hotel-rate__price > div { display: grid; }
+  #hotel-booking-app .hotel-gallery__main { aspect-ratio: 4 / 3; }
+  #hotel-booking-app .hotel-gallery__thumb { flex-basis: 88px; height: 62px; }
+  #hotel-booking-app .hotel-form { padding: 18px; }
+  #hotel-booking-app .hotel-form__grid { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-results-bar__inner { flex-direction: column; align-items: flex-start; }
+  #hotel-booking-app .hotel-results-bar__inner span { display: block; margin-left: 0; }
+  #hotel-booking-app .hotel-footer__grid { grid-template-columns: 1fr; }
+  #hotel-booking-app .hotel-lightbox { padding: 16px; }
+  #hotel-booking-app .hotel-lightbox__nav { top: auto; bottom: 20px; transform: none; }
+}
+
+/* ===== APPEND THIS AT THE END OF YOUR EXISTING CSS ===== */
+
+/* Auth nav slot flows inside the header nav */
+#hotel-booking-app .hotel-auth-nav { display: contents; }
+
+/* Login / Register dialog */
+#hotel-booking-app .hotel-auth { border: 0; padding: 0; border-radius: var(--hb-radius); box-shadow: var(--hb-shadow); width: 400px; max-width: calc(100vw - 32px); color: var(--hb-text); background: #fff; }
+#hotel-booking-app .hotel-auth::backdrop { background: rgba(5, 10, 20, .6); }
+#hotel-booking-app .hotel-auth__box { position: relative; padding: 28px 24px 24px; }
+#hotel-booking-app .hotel-auth__close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--hb-muted); }
+#hotel-booking-app .hotel-auth__form { display: grid; gap: 12px; }
+#hotel-booking-app .hotel-auth__form input { border: 1px solid #cfd7e2; border-radius: var(--hb-radius-sm); padding: 11px 14px; width: 100%; background: #fff; }
+#hotel-booking-app .hotel-auth__form input:focus { outline: 0; border-color: var(--hb-primary); box-shadow: 0 0 0 3px var(--hb-primary-soft); }
+#hotel-booking-app .hotel-auth__alt { font-size: 14px; color: var(--hb-muted); text-align: center; }
+#hotel-booking-app .hotel-auth__msg { margin-top: 12px; font-size: 14px; text-align: center; }
+
+/* Read-only booking fields (name/email come from the account) */
+#hotel-booking-app .hotel-form input[readonly] { background: var(--hb-grey); color: var(--hb-muted); }
+
+/* Avatar + hover menu (logged in) */
+#hotel-booking-app .hotel-user { position: relative; margin-left: 4px; }
+#hotel-booking-app .hotel-user__btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--hb-primary-soft); background: var(--hb-primary); color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+#hotel-booking-app .hotel-user__btn:hover { background: var(--hb-primary-dark); }
+#hotel-booking-app .hotel-user__menu { display: none; position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; background: #fff; border: 1px solid var(--hb-line); border-radius: var(--hb-radius-sm); box-shadow: var(--hb-shadow); padding: 8px; z-index: 60; }
+#hotel-booking-app .hotel-user__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+#hotel-booking-app .hotel-user:hover .hotel-user__menu,
+#hotel-booking-app .hotel-user:focus-within .hotel-user__menu { display: block; }
+#hotel-booking-app .hotel-user__who { padding: 8px 12px 10px; border-bottom: 1px solid var(--hb-line); margin-bottom: 6px; }
+#hotel-booking-app .hotel-user__who strong { display: block; font-size: 15px; }
+#hotel-booking-app .hotel-user__who small { display: block; color: var(--hb-muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+#hotel-booking-app .hotel-user__menu a { display: block; padding: 9px 12px; border-radius: 8px; font-size: 15px; font-weight: 500; }
+#hotel-booking-app .hotel-user__menu a:hover { background: var(--hb-grey); color: var(--hb-primary); }
+
+@media (max-width: 900px) {
+  /* no hover on phones: show the menu items inline inside the hamburger menu */
+  #hotel-booking-app .hotel-user__btn { display: none; }
+  #hotel-booking-app .hotel-user__menu { display: block; position: static; box-shadow: none; border: 0; padding: 4px 0 0; min-width: 0; }
+  #hotel-booking-app .hotel-user__menu::before { display: none; }
+}
+
+.web-footer, .footer-powered { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #hotel-booking-app *, #hotel-booking-app *::before, #hotel-booking-app *::after { transition: none !important; }
+}

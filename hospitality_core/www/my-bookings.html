@@ -1,0 +1,71 @@
+{% block head %}
+<link rel="icon" type="image/jpeg" href="/assets/hospitality_core/assets/hotel_logo.jpg">
+{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/hospitality_core/css/my-bookings.css">
+{% endblock %}
+
+{% block page_content %}
+<div id="hotel-booking-app" class="hotel-app hc-page" data-view="account">
+
+  <header class="hotel-header" id="hb-header">
+    <div class="hotel-container hotel-header__inner">
+      <a href="/home" class="hotel-brand" aria-label="Home">
+        <img class="hotel-brand__logo" id="hb-logo" alt="" hidden>
+        <span class="hotel-brand__name" id="hb-brand-name">Hotel</span>
+      </a>
+      <button type="button" class="hotel-nav-toggle" id="hb-nav-toggle" aria-controls="hb-nav" aria-expanded="false"
+        aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="hotel-nav" id="hb-nav" aria-label="Main">
+        <a href="/home" class="hotel-nav__link">Home</a>
+        <a href="/home#rooms" class="hotel-nav__link">Explore Rooms</a>
+        <a href="/home" class="hotel-nav__link">About</a>
+        <a href="#hb-footer" class="hotel-nav__link">Contact</a>
+        <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book Now</a>
+        <span class="hotel-auth-nav" id="hb-auth-nav"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hotel-main">
+    <div class="hotel-container hc-page__body">
+      <h2 class="hotel-h2">My Bookings</h2>
+      <div id="hc-bookings">
+        <p class="hotel-muted">Loading&hellip;</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hotel-footer" id="hb-footer">
+    <div class="hotel-container hotel-footer__grid">
+      <div>
+        <h3 class="hotel-footer__title" id="hb-foot-name"></h3>
+        <p id="hb-foot-address"></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul id="hb-foot-contact"></ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/home">Home</a></li>
+          <li><a href="/home#rooms">Rooms</a></li>
+          <li><a href="/my-bookings">My Bookings</a></li>
+          <li><a href="/my-profile">My Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="hotel-container hotel-footer__bottom">
+      <small>&copy; <span id="hb-foot-year"></span> <span id="hb-foot-name2"></span>. All rights reserved.</small>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/hospitality_core/js/website/my-bookings.js"></script>
+{% endblock %}

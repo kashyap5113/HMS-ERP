@@ -113,6 +113,66 @@ def verify_checkout(txn, order_id, payment_id, signature):
     return process_payment(txn.name, payment, settings, creds, origin="checkout")
 
 
+def process_test_method_payment(txn, method, details=None):
+    """
+    Simulate a successful payment for UPI or QR code in Razorpay Test Mode.
+    Strictly prohibited in Live mode. Generates an authentic simulated payment entity
+    and processes it through the standard payment and reconciliation pipeline.
+    """
+    settings = client.require_enabled()
+    if (txn.environment or "Test") != "Test" or (settings.environment or "Test") != "Test":
+        frappe.throw(_("Alternative payment methods simulation is only available in Test Mode."))
+
+    if txn.status in PAID:
+        return txn.status
+
+    import secrets
+    import time
+    from hospitality_core.integrations.razorpay.verification import to_paise
+
+    clean_method = "upi" if method in ("upi", "qr") else method
+    ref_suffix = secrets.token_hex(6).upper()
+    simulated_payment_id = f"pay_test_{method}_{secrets.token_hex(6)}"
+
+    payment_entity = {
+        "id": simulated_payment_id,
+        "entity": "payment",
+        "amount": to_paise(txn.amount),
+        "currency": txn.currency or "INR",
+        "status": "captured",
+        "order_id": txn.razorpay_order_id,
+        "invoice_id": None,
+        "international": False,
+        "method": clean_method,
+        "amount_refunded": 0,
+        "refund_status": None,
+        "captured": True,
+        "description": txn.description or f"Test {method.upper()} payment",
+        "card_id": None,
+        "bank": None,
+        "wallet": None,
+        "vpa": (details.get("vpa") or "test@upi") if isinstance(details, dict) and clean_method == "upi" else None,
+        "email": (details.get("email") or "") if isinstance(details, dict) else "",
+        "contact": (details.get("contact") or "") if isinstance(details, dict) else "",
+        "notes": {"simulation": f"Razorpay Test Mode ({method.upper()})"},
+        "fee": 0,
+        "tax": 0,
+        "error_code": None,
+        "error_description": None,
+        "error_source": None,
+        "error_step": None,
+        "error_reason": None,
+        "acquirer_data": {
+            "rrn": f"TEST{int(time.time())}{ref_suffix[:4]}",
+            "upi_transaction_id": f"UPI{ref_suffix}" if clean_method == "upi" else None
+        },
+        "created_at": int(time.time())
+    }
+
+    creds = client.get_credentials(settings)
+    return process_payment(txn.name, payment_entity, settings, creds, origin=f"test_{method}")
+
+
 def sync_transaction(txn_name, settings=None):
     """Pull the authoritative state of an order from Razorpay (missed callbacks / webhooks)."""
     settings = settings or client.get_settings()

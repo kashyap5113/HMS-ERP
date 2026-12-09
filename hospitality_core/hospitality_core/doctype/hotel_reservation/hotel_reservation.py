@@ -48,7 +48,14 @@ class HotelReservation(Document):
 
         # If rate is not resolved or rate_plan changed, resolve rate
         if not self.stays:
-            rate = get_room_rate(self.room_type, self.check_in_date, self.customer)
+            rate = get_room_rate(
+                self.room_type,
+                self.check_in_date,
+                customer=self.customer,
+                rate_plan=self.rate_plan,
+                adults=self.adults or 1,
+                children=self.children or 0
+            )
             nights = max(date_diff(self.check_out_date, self.check_in_date), 1)
             self.append("stays", {
                 "room": self.room,
@@ -221,57 +228,17 @@ def get_available_rooms(room_type, check_in_date, check_out_date, exclude_reserv
 
 
 @frappe.whitelist()
-def get_room_rate(room_type, date, customer=None):
-    customer_group = None
-    if customer:
-        customer_group = frappe.db.get_value("Customer", customer, "customer_group")
-
-    date = getdate(date)
-
-    if customer:
-        plan = frappe.db.get_value(
-            "Room Rate Plan",
-            {
-                "room_type": room_type,
-                "customer": customer,
-                "active": 1,
-                "valid_from": ["<=", date],
-                "valid_to": [">=", date]
-            },
-            "rate"
-        )
-        if plan:
-            return flt(plan)
-
-    if customer_group:
-        plan = frappe.db.get_value(
-            "Room Rate Plan",
-            {
-                "room_type": room_type,
-                "customer_group": customer_group,
-                "active": 1,
-                "valid_from": ["<=", date],
-                "valid_to": [">=", date]
-            },
-            "rate"
-        )
-        if plan:
-            return flt(plan)
-
-    plan = frappe.db.sql("""
-        SELECT rate FROM `tabRoom Rate Plan`
-        WHERE room_type = %s
-        AND active = 1
-        AND (customer IS NULL OR customer = '')
-        AND (customer_group IS NULL OR customer_group = '')
-        AND valid_from <= %s AND valid_to >= %s
-        ORDER BY rate ASC LIMIT 1
-    """, (room_type, date, date), as_dict=True)
-    if plan:
-        return flt(plan[0].rate)
-
-    default_rate = frappe.db.get_value("Hotel Room Type", room_type, "default_rate")
-    return flt(default_rate or 0.0)
+def get_room_rate(room_type, date=None, customer=None, rate_plan=None, adults=1, children=0):
+    from hospitality_core.pricing import calculate_room_nightly_price
+    pricing = calculate_room_nightly_price(
+        room_type=room_type,
+        date=date,
+        customer=customer,
+        rate_plan=rate_plan,
+        adults=adults,
+        children=children
+    )
+    return pricing["rate_float"]
 
 
 @frappe.whitelist()
@@ -554,17 +521,26 @@ def cancel_reservation(reservation_name):
 def build_sales_invoice(reservation_name, as_of=None):
     """
     Builds an unsaved Sales Invoice document for the reservation stay segments.
+    If as_of is not specified:
+      - If Checked In, bills up to current date (or minimum billable nights).
+      - If Reserved (pre-arrival), bills the entire stay up to check_out_date.
     """
     res = frappe.get_doc("Hotel Reservation", reservation_name)
     settings = get_settings()
-    as_of = getdate(as_of) if as_of else getdate()
+
+    if as_of:
+        bill_through = getdate(as_of)
+    elif res.status == ReservationStatus.RESERVED:
+        bill_through = getdate(res.check_out_date)
+    else:
+        bill_through = getdate()
 
     inv = frappe.new_doc("Sales Invoice")
     inv.customer = res.customer
     inv.company = res.company or get_company()
     inv.hotel_reservation = res.name
-    inv.posting_date = as_of
-    inv.due_date = as_of
+    inv.posting_date = bill_through
+    inv.due_date = bill_through
 
     if settings.sales_taxes_template:
         inv.taxes_and_charges = settings.sales_taxes_template
@@ -584,9 +560,11 @@ def build_sales_invoice(reservation_name, as_of=None):
         row_from = getdate(row.from_date)
         if row.to_date and i < len(res.stays) - 1:
             row_to = getdate(row.to_date)
+        elif res.status == ReservationStatus.RESERVED:
+            row_to = getdate(row.to_date) if row.to_date else bill_through
         else:
-            # Last open row bills up to as_of
-            row_to = as_of
+            # Last open row bills up to bill_through
+            row_to = bill_through
 
         nights = max(date_diff(row_to, row_from), 0)
         total_nights_stayed += nights
@@ -714,10 +692,13 @@ def get_billing_summary(reservation_name):
     # 1. Estimated Total
     if res.sales_invoice and frappe.db.exists("Sales Invoice", res.sales_invoice):
         inv = frappe.get_doc("Sales Invoice", res.sales_invoice)
-        estimated_total = flt(inv.grand_total)
+        estimated_total = flt(inv.grand_total, 2)
+    elif res.estimated_total and res.estimated_total > 0 and res.status == ReservationStatus.RESERVED and not res.sales_invoice:
+        # Pre-arrival booking with exact quoted/custom total (e.g. from website booking or OTA)
+        estimated_total = flt(res.estimated_total, 2)
     else:
         inv = build_sales_invoice(reservation_name)
-        estimated_total = flt(inv.grand_total)
+        estimated_total = flt(inv.grand_total, 2)
 
     # 2. Total Paid
     # A) Advance payment entries linked to reservation

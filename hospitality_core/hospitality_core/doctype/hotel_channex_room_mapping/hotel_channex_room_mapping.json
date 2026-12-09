@@ -1,0 +1,45 @@
+{
+ "actions": [],
+ "creation": "2026-11-23 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "channex_room_type_id",
+  "channex_room_type_name",
+  "hotel_room_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "channex_room_type_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Channex Room Type ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "channex_room_type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Channex Room Type Title"
+  },
+  {
+   "fieldname": "hotel_room_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Hotel Room Type",
+   "options": "Hotel Room Type",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-23 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Hotel Channex Room Mapping",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

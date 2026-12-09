@@ -10,7 +10,7 @@ add_to_apps_screen = [
         "name": "Hotel management",
         "logo": "/files/a-colorful-tropical-resort-hotel-logo-design-free-vector.jpg",
         "title": "Hotel Management System",
-        "route": "/desk/hospitality-core/hotel",
+        "route": "/desk/hospitality-core/front-desk-console",
         "setup_wizard_text": "Let's manage your hotel business.",
         "sequence_id": 2,
     }
@@ -52,6 +52,9 @@ scheduler_events = {
     "cron": {
         "*/5 * * * *": [
             "hospitality_core.integrations.razorpay.payments.expire_and_release"
+        ],
+        "*/15 * * * *": [
+            "hospitality_core.integrations.channex.sync.poll_revisions_feed"
         ]
     },
     "daily": [

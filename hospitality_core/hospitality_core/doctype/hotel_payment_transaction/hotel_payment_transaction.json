@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "HPT-.YYYY.-.#####",
- "creation": "2026-11-17 12:00:00.000000",
+ "creation": "2026-11-17 12:00:00",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -343,22 +343,23 @@
   }
  ],
  "in_create": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-17 12:00:00.000000",
+ "modified": "2026-11-24 14:30:28.156476",
  "modified_by": "Administrator",
  "module": "Hospitality Core",
  "name": "Hotel Payment Transaction",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
+   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "System Manager",
-   "write": 0
+   "role": "System Manager"
   },
   {
    "email": 1,

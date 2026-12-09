@@ -82,9 +82,12 @@ def reservation_balance(reservation):
     if res.status not in (ReservationStatus.RESERVED, ReservationStatus.CHECKED_IN):
         frappe.throw(_("Online payment is only possible for Reserved or Checked In reservations (reservation is {0}).").format(res.status))
     as_of = max(getdate(res.check_out_date), getdate())
-    with client.as_system_user():  # ERPNext's invoice defaults need desk permissions a Guest lacks
-        inv = build_sales_invoice(reservation, as_of=as_of)
-    total = flt(inv.rounded_total or inv.grand_total, 2)
+    if res.estimated_total and res.estimated_total > 0 and res.status == ReservationStatus.RESERVED and not res.sales_invoice:
+        total = flt(res.estimated_total, 2)
+    else:
+        with client.as_system_user():  # ERPNext's invoice defaults need desk permissions a Guest lacks
+            inv = build_sales_invoice(reservation, as_of=as_of)
+        total = flt(inv.rounded_total or inv.grand_total, 2)
     paid = flt(frappe.db.sql("""SELECT SUM(paid_amount) FROM `tabPayment Entry`
         WHERE hotel_reservation=%s AND payment_type='Receive' AND docstatus=1""", reservation)[0][0])
     open_balance = flt(total - paid - _inflight_amount(reservation=reservation), 2)
@@ -196,13 +199,12 @@ def website_advance_request(reservation, amount=None):
         client.get_credentials(s)  # configured & test-mode keys, else no online payment offered
     except client.GatewayDisabled:
         return None
-    res, calc_amount = advance_due(reservation, s)
+    res, billing, balance = reservation_balance(reservation)
     if amount is not None and flt(amount) > 0:
-        # Allow user to specify custom advance amount up to the reservation estimated total
-        total = flt(frappe.db.get_value("Hotel Reservation", reservation, "estimated_total"))
-        amount = min(flt(amount), total)
+        # Allow user to specify custom advance amount up to the reservation open balance
+        amount = min(flt(amount), balance)
     else:
-        amount = calc_amount
+        _r, amount = advance_due(reservation, s)
 
     if amount <= 0:
         return None
@@ -311,8 +313,13 @@ def ensure_order(txn):
     if (txn.environment or "Test") != (s.environment or "Test"):
         frappe.throw(_("This payment link belongs to a different gateway environment."))
     creds = client.get_credentials(s)
-    if flt(txn.amount) > flt(_current_ceiling(txn)) + 0.001:
-        frappe.throw(_("The amount due has changed. Please ask the hotel for a new payment link."))
+    ceiling = flt(_current_ceiling(txn))
+    if flt(txn.amount) > ceiling + 0.001:
+        if ceiling > 0:
+            txn.amount = ceiling
+            txn.save(ignore_permissions=True)
+        else:
+            frappe.throw(_("The amount due has changed. Please ask the hotel for a new payment link."))
     notes = {"hotel_payment_transaction": txn.name, "scenario": txn.scenario,
              "hotel_reservation": txn.hotel_reservation or "", "sales_invoice": txn.sales_invoice or ""}
     order = client.create_order(to_paise(txn.amount), txn.currency, txn.name, notes, creds=creds)
