@@ -15,7 +15,7 @@ import re
 import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
-from frappe.utils import add_days, cint, date_diff, flt, getdate, now_datetime, strip_html, validate_email_address
+from frappe.utils import add_days, cint, date_diff, flt, format_time, getdate, now_datetime, strip_html, validate_email_address
 
 from hospitality_core.constants import ReservationStatus
 from hospitality_core.hospitality_core.doctype.hotel_reservation.hotel_reservation import get_room_type_availability
@@ -62,6 +62,61 @@ def _images(rows):
 def _amenities(rows):
     return [{"name": r.amenity, "code": r.amenity_code or "", "category": r.category or "", "icon": r.icon_name or "",
              "available": cint(r.is_available), "info": r.additional_information or ""} for r in rows or []]
+
+
+def _time_label(value):
+    if not value:
+        return ""
+    try:
+        return format_time(value, "HH:mm")
+    except Exception:
+        return str(value)[:5]
+
+
+def _property_details(s):
+    """Home-page content from the Property Details tab of Hotel Settings."""
+    g = lambda row, f: (row.get(f) or "").strip() if isinstance(row.get(f), str) else (row.get(f) or "")
+    rooms_info = s.get("rooms_info") or ""
+    if not rooms_info:
+        count = frappe.db.count("Hotel Room", {"is_enabled": 1})
+        rooms_info = _("{0} rooms available").format(count) if count else ""
+    return {
+        "overview_title": s.get("overview_title") or "",
+        "overview_text": s.get("overview_text") or "",
+        "featured_services_title": s.get("featured_services_title") or "",
+        "highlights": [{"icon": g(r, "icon_name"), "title": g(r, "title"), "button_label": g(r, "button_label"),
+                        "button_link": g(r, "button_link")} for r in s.get("property_highlights") or []],
+        "quick_facts": {
+            "check_in_time": _time_label(s.get("check_in_time")),
+            "check_out_time": _time_label(s.get("check_out_time")),
+            "rooms": rooms_info,
+            "meeting_spaces": s.get("meeting_spaces") or "",
+            "parking": s.get("parking_details") or "",
+            "location": s.get("location_tags") or "",
+        },
+        "sections": [{"title": g(r, "section_title"), "menu_label": g(r, "menu_label"), "image": _public_url(r.image),
+                      "description": r.description or "", "button_label": g(r, "button_label"),
+                      "button_link": g(r, "button_link")}
+                     for r in s.get("feature_sections") or [] if cint(r.is_active)],
+        "offers": [{"title": g(r, "offer_title"), "description": g(r, "description"), "image": _public_url(r.image),
+                    "price": flt(r.price) or None, "price_suffix": g(r, "price_suffix"),
+                    "button_label": g(r, "button_label"), "button_link": g(r, "button_link")}
+                   for r in s.get("offers") or [] if cint(r.is_active)],
+        "attractions_map_url": s.get("attractions_map_url") or "",
+        "attractions": [{"name": g(r, "attraction_name"), "icon": g(r, "icon_name"), "distance": g(r, "distance"),
+                         "description": g(r, "description"), "map_url": g(r, "map_url")}
+                        for r in s.get("attractions") or []],
+        "directions": [{"from": g(r, "from_place"), "icon": g(r, "icon_name"), "by_car": g(r, "by_car"),
+                        "on_foot": g(r, "on_foot"), "by_public_transport": g(r, "by_public_transport")}
+                       for r in s.get("directions") or []],
+        "faqs": [{"category": g(r, "category") or _("General"), "question": g(r, "question"), "answer": g(r, "answer")}
+                 for r in s.get("faqs") or []],
+        "promo": {"title": s.get("promo_title") or "", "text": s.get("promo_text") or "",
+                  "image": _public_url(s.get("promo_image")), "button_label": s.get("promo_button_label") or "",
+                  "button_link": s.get("promo_button_link") or ""},
+        "social_links": [{"platform": r.platform, "url": r.url} for r in s.get("social_links") or [] if r.url],
+        "footer_note": s.get("footer_note") or "",
+    }
 
 
 def _currency(settings):
@@ -309,6 +364,7 @@ def get_site_data():
             "slug": s.website_slug or "",
             "images": _images(s.property_images),
             "amenities": _amenities(s.property_amenities),
+            "details": _property_details(s),
         },
         "room_types": room_types,
         "currency": _currency(s),

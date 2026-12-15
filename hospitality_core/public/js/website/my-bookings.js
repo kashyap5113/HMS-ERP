@@ -1,90 +1,84 @@
-(function () {
-  "use strict";
-  var HOTEL = "hospitality_core.api.website.", ACCOUNT = "hospitality_core.api.account.";
-  var $ = function (id) { return document.getElementById(id); };
-  var esc = function (v) {
-    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  };
-  var csrf = function () {
-    var t = window.frappe && window.frappe.csrf_token;
-    if (t && t !== "None") return t;
-    var m = document.cookie.match(/(?:^|; )csrf_token=([^;]+)/);
-    return m ? decodeURIComponent(m[1]) : "";
-  };
-  function get(mod, method) {
-    return fetch("/api/method/" + mod + method, { credentials: "same-origin", headers: { Accept: "application/json" } })
-      .then(function (r) {
-        if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
-        return r.json();
-      }).then(function (j) { return j.message; });
+/* ===== My reservations ===== */
+/* Frappe keeps only one page <script>, so the shared account script is loaded from here first. */
+(function start() {
+  if (!window.HC) {
+    var s = document.createElement("script");
+    s.src = "/assets/hospitality_core/js/website/account-common.js";
+    s.onload = start;
+    document.head.appendChild(s);
+    return;
   }
-  function initials(n) {
-    var p = String(n || "").trim().split(/\s+/).filter(Boolean);
-    return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  HC.ready.then(function () {
+  var box = HC.$("hc-bookings"), esc = HC.esc, site = HC.site();
+  var currency = site.currency || "INR";
+  var fmt;
+  try { fmt = new Intl.NumberFormat("en-IN", { style: "currency", currency: currency, maximumFractionDigits: 0 }); } catch (e) { fmt = null; }
+  var money = function (v) { v = Number(v) || 0; return fmt ? fmt.format(v) : v.toFixed(2); };
+  var rooms = {};
+  (site.room_types || []).forEach(function (r) { rooms[r.name] = r; });
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var parse = function (s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); };
+  var fdate = function (s) { return parse(s).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }); };
+  var nights = function (b) { return Math.max(1, Math.round((parse(b.check_out_date) - parse(b.check_in_date)) / 864e5)); };
+  var plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+  var STATUS = { "Reserved": "upcoming", "Checked In": "stay", "Checked Out": "past", "Cancelled": "cancelled" };
+  function group(b) {
+    var g = STATUS[b.status] || "upcoming";
+    if (g === "upcoming" && parse(b.check_out_date) < today) g = "past";
+    return g;
   }
-  function renderNav(s) {
-    $("hb-auth-nav").innerHTML = s.logged_in
-      ? '<div class="hotel-user"><button type="button" class="hotel-user__btn" aria-haspopup="true" aria-label="Account menu">' + esc(initials(s.full_name || s.email)) + "</button>" +
-        '<div class="hotel-user__menu" role="menu"><div class="hotel-user__who"><strong>' + esc(s.full_name || "") + "</strong><small>" + esc(s.email || "") + "</small></div>" +
-        '<a href="/my-profile" role="menuitem">Update Profile</a><a href="/my-bookings" role="menuitem">My Bookings</a>' +
-        '<a href="#" role="menuitem" data-hb-logout>Logout</a></div></div>'
-      : '<a href="/login?redirect-to=' + encodeURIComponent(location.pathname) + '" class="hotel-btn hotel-btn--ghost hotel-btn--sm">Login / Register</a>';
-  }
-  function renderChrome(h) {
-    var name = h.name || "";
-    $("hb-brand-name").textContent = name || "Hotel";
-    if (name) document.title = (document.title ? document.title + " | " : "") + name;
-    if (h.logo) { $("hb-logo").src = h.logo; $("hb-logo").alt = name + " logo"; $("hb-logo").hidden = false; }
-    $("hb-foot-name").textContent = name;
-    $("hb-foot-name2").textContent = name;
-    $("hb-foot-year").textContent = new Date().getFullYear();
-    $("hb-foot-address").textContent = [h.address_line, h.city, h.state, h.postal_code, h.country].filter(Boolean).join(", ");
-    var c = [];
-    if (h.contact_number) c.push('<li><a href="tel:' + esc(String(h.contact_number).replace(/[^\d+]/g, "")) + '">' + esc(h.contact_number) + "</a></li>");
-    if (h.email) c.push('<li><a href="mailto:' + esc(h.email) + '">' + esc(h.email) + "</a></li>");
-    $("hb-foot-contact").innerHTML = c.join("");
-  }
+  var all = [], filter = "upcoming";
 
-  var nt = $("hb-nav-toggle"), nav = $("hb-nav");
-  nt.addEventListener("click", function () {
-    var open = !nav.classList.contains("is-open");
-    nav.classList.toggle("is-open", open);
-    nt.setAttribute("aria-expanded", String(open));
-  });
-  document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-hb-logout]")) {
-      e.preventDefault();
-      fetch("/api/method/logout", { method: "POST", credentials: "same-origin", headers: { "X-Frappe-CSRF-Token": csrf() } })
-        .finally(function () { location.href = "/home"; });
+  function card(b) {
+    var rt = rooms[b.room_type] || {};
+    var g = group(b), n = nights(b);
+    var guests = plural(b.adults || 1, "adult") + (b.children ? ", " + plural(b.children, "child").replace("childs", "children") : "");
+    var bal = Number(b.balance) || 0;
+    return '<article class="hc-booking">' +
+      '<div class="hc-booking__media">' + (rt.primary_image ? '<img src="' + esc(rt.primary_image) + '" alt="' + esc(rt.title || b.room_type) + '" loading="lazy">' : "") + "</div>" +
+      '<div class="hc-booking__body">' +
+        '<div class="hc-booking__head"><div><h3>' + esc(rt.title || b.room_type) + '</h3><small>Booking ref. ' + esc(b.name) + "</small></div>" +
+        '<span class="hc-status hc-status--' + g + '">' + esc(b.status === "Reserved" && g === "past" ? "Not checked in" : b.status) + "</span></div>" +
+        '<div class="hc-booking__dates">' +
+          "<div><small>Check-in</small><strong>" + esc(fdate(b.check_in_date)) + "</strong></div>" +
+          '<div class="hc-booking__nights">' + plural(n, "night") + "</div>" +
+          "<div><small>Check-out</small><strong>" + esc(fdate(b.check_out_date)) + "</strong></div></div>" +
+        '<div class="hc-booking__foot">' +
+          '<span class="hc-muted">' + esc(guests) + "</span>" +
+          '<div class="hc-booking__amounts">' +
+            "<span><small>Total</small><strong>" + money(b.estimated_total) + "</strong></span>" +
+            "<span><small>Paid</small><strong>" + money(b.total_paid) + "</strong></span>" +
+            '<span class="' + (bal > 0 && g !== "cancelled" ? "hc-due" : "") + '"><small>Balance</small><strong>' + money(bal) + "</strong></span>" +
+          "</div></div>" +
+      "</div></article>";
+  }
+  function render() {
+    HC.$("hc-filters").querySelectorAll("[data-hc-filter]").forEach(function (b) {
+      var count = b.dataset.hcFilter === "all" ? all.length : all.filter(function (x) { return group(x) === b.dataset.hcFilter; }).length;
+      b.classList.toggle("is-active", b.dataset.hcFilter === filter);
+      b.innerHTML = esc(b.textContent.replace(/\s*\(\d+\)$/, "")) + (count ? " (" + count + ")" : "");
+    });
+    var rows = filter === "all" ? all : all.filter(function (x) { return group(x) === filter; });
+    if (!all.length) {
+      box.innerHTML = '<div class="hc-empty"><strong>No reservations yet</strong><p>When you book a room it will appear here.</p><a href="/home" class="hotel-btn hotel-btn--primary">Find a room</a></div>';
+      return;
     }
+    box.innerHTML = rows.length ? rows.map(card).join("") :
+      '<div class="hc-empty"><strong>Nothing here</strong><p>You have no ' + esc(filter === "stay" ? "in-house" : filter) + ' reservations.</p></div>';
+  }
+  HC.$("hc-filters").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-hc-filter]");
+    if (b) { filter = b.dataset.hcFilter; render(); }
   });
-
-  var ready = Promise.all([
-    get(ACCOUNT, "get_session").catch(function () { return { logged_in: 0 }; }),
-    get(HOTEL, "get_site_data").catch(function () { return {}; })
-  ]).then(function (r) {
-    var s = r[0], d = r[1] || {};
-    renderNav(s);
-    renderChrome(d.hotel || {});
-    if (!s.logged_in) {
-      location.href = "/login?redirect-to=" + encodeURIComponent(location.pathname);
-      return new Promise(function () {});
-    }
-    return s;
-  });
-  window.HC = { ready: ready, get: get, esc: esc, csrf: csrf, ACCOUNT: ACCOUNT, $: $ };
-})();
-
-/* ===== My Bookings ===== */
-HC.ready.then(function () {
-  var box = HC.$("hc-bookings"), esc = HC.esc;
   HC.get(HC.ACCOUNT, "get_my_bookings").then(function (rows) {
-    rows = rows || [];
-    if (!rows.length) { box.innerHTML = '<div class="hotel-empty"><strong>No bookings yet</strong>When you book a room it will appear here.</div>'; return; }
-    box.innerHTML = '<div class="hc-table-wrap"><table class="hc-table"><thead><tr><th>Ref</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Total</th><th>Balance</th></tr></thead><tbody>' +
-      rows.map(function (b) {
-        return "<tr><td>" + esc(b.name) + "</td><td>" + esc(b.room_type) + "</td><td>" + esc(b.check_in_date) + "</td><td>" + esc(b.check_out_date) +
-          '</td><td><span class="hotel-chip">' + esc(b.status) + "</span></td><td>" + esc(b.estimated_total) + "</td><td>" + esc(b.balance) + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
+    all = (rows || []).slice().sort(function (a, b) {
+      // upcoming / in-house first by arrival date, then past and cancelled most recent first
+      var ga = group(a), gb = group(b), rank = { stay: 0, upcoming: 1, past: 2, cancelled: 3 };
+      if (rank[ga] !== rank[gb]) return rank[ga] - rank[gb];
+      return ga === "upcoming" || ga === "stay" ? parse(a.check_in_date) - parse(b.check_in_date) : parse(b.check_in_date) - parse(a.check_in_date);
+    });
+    if (!all.some(function (x) { return group(x) === "upcoming"; }) && all.length) filter = "all";
+    render();
   }).catch(function () { box.innerHTML = '<p class="hotel-form__error">Could not load your bookings. Please try again.</p>'; });
-}); 
+});
+})();

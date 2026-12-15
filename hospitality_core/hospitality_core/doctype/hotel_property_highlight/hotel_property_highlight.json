@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "icon_name",
+  "title",
+  "button_label",
+  "button_link"
+ ],
+ "fields": [
+  {
+   "fieldname": "icon_name",
+   "fieldtype": "Data",
+   "label": "Icon",
+   "in_list_view": 1,
+   "description": "pin, meal, bed, wifi, car, dumbbell, waves, presentation, concierge-bell \u2026"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "button_label",
+   "fieldtype": "Data",
+   "label": "Button Label",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "button_link",
+   "fieldtype": "Data",
+   "label": "Button Link",
+   "in_list_view": 1,
+   "description": "#rooms, #section-id or https://\u2026"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Hotel Property Highlight",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

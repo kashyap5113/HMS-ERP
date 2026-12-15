@@ -51,6 +51,40 @@
   "property_images",
   "section_property_amenities",
   "property_amenities",
+  "section_overview",
+  "overview_title",
+  "overview_text",
+  "property_highlights",
+  "featured_services_title",
+  "section_quick_facts",
+  "check_in_time",
+  "check_out_time",
+  "rooms_info",
+  "column_break_quick_facts",
+  "meeting_spaces",
+  "parking_details",
+  "location_tags",
+  "section_feature_blocks",
+  "feature_sections",
+  "section_offers",
+  "offers",
+  "section_attractions",
+  "attractions_map_url",
+  "attractions",
+  "section_directions",
+  "directions",
+  "section_faqs",
+  "faqs",
+  "section_promo",
+  "promo_title",
+  "promo_text",
+  "column_break_promo",
+  "promo_image",
+  "promo_button_label",
+  "promo_button_link",
+  "section_social",
+  "social_links",
+  "footer_note",
   "section_publishing",
   "is_active",
   "is_published",
@@ -178,7 +212,7 @@
   {
    "fieldname": "tab_property_profile",
    "fieldtype": "Tab Break",
-   "label": "Property Profile"
+   "label": "Property Details"
   },
   {
    "fieldname": "hotel_name",
@@ -318,6 +352,197 @@
    "options": "Hotel Property Amenity"
   },
   {
+   "fieldname": "section_overview",
+   "fieldtype": "Section Break",
+   "label": "Overview",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "overview_title",
+   "fieldtype": "Data",
+   "label": "Overview Heading",
+   "description": "e.g. A contemporary stay for business and leisure travelers"
+  },
+  {
+   "fieldname": "overview_text",
+   "fieldtype": "Text Editor",
+   "label": "Overview Text"
+  },
+  {
+   "fieldname": "property_highlights",
+   "fieldtype": "Table",
+   "label": "Highlight Cards",
+   "options": "Hotel Property Highlight"
+  },
+  {
+   "fieldname": "featured_services_title",
+   "fieldtype": "Data",
+   "label": "Featured Services Heading",
+   "default": "Featured services",
+   "description": "The panel lists available Hotel Amenities"
+  },
+  {
+   "fieldname": "section_quick_facts",
+   "fieldtype": "Section Break",
+   "label": "Quick Facts",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "check_in_time",
+   "fieldtype": "Time",
+   "label": "Check-in Time"
+  },
+  {
+   "fieldname": "check_out_time",
+   "fieldtype": "Time",
+   "label": "Check-out Time"
+  },
+  {
+   "fieldname": "rooms_info",
+   "fieldtype": "Data",
+   "label": "Rooms Info",
+   "description": "Leave empty to show the number of enabled rooms"
+  },
+  {
+   "fieldname": "column_break_quick_facts",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "meeting_spaces",
+   "fieldtype": "Data",
+   "label": "Meeting Spaces"
+  },
+  {
+   "fieldname": "parking_details",
+   "fieldtype": "Data",
+   "label": "Parking Details"
+  },
+  {
+   "fieldname": "location_tags",
+   "fieldtype": "Small Text",
+   "label": "Location",
+   "description": "e.g. Business district, City center, Tourist attraction"
+  },
+  {
+   "fieldname": "section_feature_blocks",
+   "fieldtype": "Section Break",
+   "label": "Feature Sections (Meetings, Dining, Fitness, Weddings \u2026)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "feature_sections",
+   "fieldtype": "Table",
+   "label": "Feature Sections",
+   "options": "Hotel Property Section"
+  },
+  {
+   "fieldname": "section_offers",
+   "fieldtype": "Section Break",
+   "label": "Offers & Packages",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "offers",
+   "fieldtype": "Table",
+   "label": "Offers",
+   "options": "Hotel Property Offer"
+  },
+  {
+   "fieldname": "section_attractions",
+   "fieldtype": "Section Break",
+   "label": "Nearby Attractions",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "attractions_map_url",
+   "fieldtype": "Data",
+   "label": "All Attractions Map URL"
+  },
+  {
+   "fieldname": "attractions",
+   "fieldtype": "Table",
+   "label": "Attractions",
+   "options": "Hotel Property Attraction"
+  },
+  {
+   "fieldname": "section_directions",
+   "fieldtype": "Section Break",
+   "label": "How to Get Here",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "directions",
+   "fieldtype": "Table",
+   "label": "Directions",
+   "options": "Hotel Property Direction"
+  },
+  {
+   "fieldname": "section_faqs",
+   "fieldtype": "Section Break",
+   "label": "Frequently Asked Questions",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "faqs",
+   "fieldtype": "Table",
+   "label": "FAQs",
+   "options": "Hotel Property FAQ"
+  },
+  {
+   "fieldname": "section_promo",
+   "fieldtype": "Section Break",
+   "label": "Promotional Banner",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "promo_title",
+   "fieldtype": "Data",
+   "label": "Banner Title"
+  },
+  {
+   "fieldname": "promo_text",
+   "fieldtype": "Small Text",
+   "label": "Banner Text"
+  },
+  {
+   "fieldname": "column_break_promo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "promo_image",
+   "fieldtype": "Attach Image",
+   "label": "Banner Image"
+  },
+  {
+   "fieldname": "promo_button_label",
+   "fieldtype": "Data",
+   "label": "Button Label"
+  },
+  {
+   "fieldname": "promo_button_link",
+   "fieldtype": "Data",
+   "label": "Button Link"
+  },
+  {
+   "fieldname": "section_social",
+   "fieldtype": "Section Break",
+   "label": "Footer & Social",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "social_links",
+   "fieldtype": "Table",
+   "label": "Social Links",
+   "options": "Hotel Social Link"
+  },
+  {
+   "fieldname": "footer_note",
+   "fieldtype": "Small Text",
+   "label": "Footer Note"
+  },
+  {
    "fieldname": "section_publishing",
    "fieldtype": "Section Break",
    "label": "Publishing"
@@ -354,7 +579,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-17 14:01:44.099618",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality Core",
  "name": "Hotel Settings",

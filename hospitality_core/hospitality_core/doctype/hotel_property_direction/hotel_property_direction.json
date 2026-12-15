@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "from_place",
+  "icon_name",
+  "by_car",
+  "on_foot",
+  "by_public_transport"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_place",
+   "fieldtype": "Data",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "icon_name",
+   "fieldtype": "Data",
+   "label": "Icon",
+   "description": "plane, bus, train, car"
+  },
+  {
+   "fieldname": "by_car",
+   "fieldtype": "Small Text",
+   "label": "By Car / Taxi",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "on_foot",
+   "fieldtype": "Small Text",
+   "label": "On Foot"
+  },
+  {
+   "fieldname": "by_public_transport",
+   "fieldtype": "Small Text",
+   "label": "By Public Transport"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality Core",
+ "name": "Hotel Property Direction",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

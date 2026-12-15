@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block page_content %}
-<div id="hotel-booking-app" class="hotel-app" data-view="home">
+<div id="hotel-booking-app" class="hotel-app" data-view="home" data-csrf="{{ hb_csrf or '' }}">
 
   <!-- ============ NAVIGATION ============ -->
   <header class="hotel-header" id="hb-header">
@@ -23,9 +23,9 @@
       <nav class="hotel-nav" id="hb-nav" aria-label="Main">
         <a href="#home" data-hb-route="home" class="hotel-nav__link">Home</a>
         <a href="#rooms" data-hb-route="rooms" class="hotel-nav__link">Explore Rooms</a>
-        <a href="#home" data-hb-scroll="hb-about" class="hotel-nav__link">About</a>
+        <a href="#home" data-hb-scroll="hb-attractions" class="hotel-nav__link" id="hb-nav-attractions">Attractions</a>
         <a href="#home" data-hb-scroll="hb-footer" class="hotel-nav__link">Contact</a>
-        <a href="#home" data-hb-scroll="hb-search" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book Now</a>
+        <a href="#home" data-hb-scroll="hb-search" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book</a>
         <span class="hotel-auth-nav" id="hb-auth-nav"></span>
       </nav>
     </div>
@@ -38,114 +38,155 @@
     <!-- ============ HOME VIEW ============ -->
     <section class="hotel-view" id="hb-view-home" data-hb-view="home">
 
-      <div class="hotel-hero" id="hb-hero">
-        <img class="hotel-hero__img" id="hb-hero-img" alt="" fetchpriority="high">
-        <div class="hotel-hero__shade"></div>
-        <div class="hotel-container hotel-hero__content">
-          <div class="hotel-stars" id="hb-hero-stars" aria-label=""></div>
-          <h1 class="hotel-hero__title" id="hb-hero-title"></h1>
-          <p class="hotel-hero__loc" id="hb-hero-loc"></p>
-          <p class="hotel-hero__desc" id="hb-hero-desc"></p>
-          <a href="#home" data-hb-scroll="hb-search" class="hotel-btn hotel-btn--primary hotel-btn--lg">Book Now</a>
+      <!-- Title bar -->
+      <div class="hx-titlebar" hidden>
+        <div class="hotel-container hx-titlebar__inner">
+          <div>
+            <nav class="hx-crumbs" id="hb-crumbs" aria-label="Breadcrumb"></nav>
+            <h1 class="hx-title"><span id="hb-hero-title"></span> <span class="hotel-stars" id="hb-hero-stars"></span></h1>
+          </div>
         </div>
       </div>
 
-      <!-- Search widget -->
-      <div class="hotel-container">
-        <form class="hotel-search" id="hb-search" novalidate aria-label="Search rooms">
-          <input type="hidden" id="hb-dest" name="destination" value="">
-          <datalist id="hb-dest-list"></datalist>
-          <div class="hotel-search__field">
-            <label for="hb-checkin">Check-in</label>
-            <input type="date" id="hb-checkin" name="checkin" required>
-          </div>
-          <div class="hotel-search__field">
-            <label for="hb-checkout">Check-out</label>
-            <input type="date" id="hb-checkout" name="checkout" required>
-          </div>
-          <div class="hotel-search__field hotel-search__field--guests">
-            <label for="hb-guests-btn">Rooms &amp; Guests</label>
-            <button type="button" class="hotel-guests-btn" id="hb-guests-btn" aria-haspopup="true" aria-expanded="false"
-              aria-controls="hb-guests-pop"></button>
-            <div class="hotel-guests-pop" id="hb-guests-pop" hidden>
-              <div class="hotel-counter" data-hb-counter="rooms">
-                <div><strong>Rooms</strong></div>
-                <div class="hotel-counter__ctl">
-                  <button type="button" data-hb-step="-1" aria-label="Fewer rooms">−</button>
-                  <output data-hb-value>1</output>
-                  <button type="button" data-hb-step="1" aria-label="More rooms">+</button>
-                </div>
-              </div>
-              <div class="hotel-counter" data-hb-counter="adults">
-                <div><strong>Adults</strong><small>Age 13+</small></div>
-                <div class="hotel-counter__ctl">
-                  <button type="button" data-hb-step="-1" aria-label="Fewer adults">−</button>
-                  <output data-hb-value>2</output>
-                  <button type="button" data-hb-step="1" aria-label="More adults">+</button>
-                </div>
-              </div>
-              <div class="hotel-counter" data-hb-counter="children">
-                <div><strong>Children</strong><small>Age 0–12</small></div>
-                <div class="hotel-counter__ctl">
-                  <button type="button" data-hb-step="-1" aria-label="Fewer children">−</button>
-                  <output data-hb-value>0</output>
-                  <button type="button" data-hb-step="1" aria-label="More children">+</button>
-                </div>
-              </div>
-              <button type="button" class="hotel-btn hotel-btn--primary hotel-btn--block"
-                id="hb-guests-done">Done</button>
+      <!-- Hero mosaic -->
+      <div class="hx-hero" id="hb-hero">
+        <div class="hx-hero__main" id="hb-hero-main"></div>
+        <div class="hx-hero__side" id="hb-hero-side"></div>
+        <aside class="hx-hero__card">
+          <p class="hx-hero__desc" id="hb-hero-desc"></p>
+          <p class="hx-hero__loc" id="hb-hero-loc"></p>
+          <div class="hx-tags" id="hb-hero-tags"></div>
+          <p class="hx-hero__times" id="hb-hero-times"></p>
+          <a href="#home" data-hb-scroll="hb-search" class="hx-rates-link">See rates and availability <span aria-hidden="true">›</span></a>
+        </aside>
+      </div>
+
+      <!-- Search bar -->
+      <div class="hx-searchband">
+        <div class="hotel-container">
+          <form class="hotel-search" id="hb-search" novalidate aria-label="Search rooms">
+            <input type="hidden" id="hb-dest" name="destination" value="">
+            <datalist id="hb-dest-list"></datalist>
+            <div class="hotel-search__field">
+              <label for="hb-checkin">Check-in</label>
+              <input type="date" id="hb-checkin" name="checkin" required>
             </div>
-          </div>
-          <button type="submit" class="hotel-btn hotel-btn--primary hotel-search__submit">Search</button>
-          <p class="hotel-search__error" id="hb-search-error" role="alert" hidden></p>
-        </form>
-      </div>
-
-      <!-- Overview -->
-      <div class="hotel-section" id="hb-about">
-        <div class="hotel-container hotel-overview">
-          <div class="hotel-overview__text">
-            <p class="hotel-eyebrow">About the property</p>
-            <h2 class="hotel-h2" id="hb-about-title"></h2>
-            <div class="hotel-rating-row" id="hb-about-rating"></div>
-            <div class="hotel-rich" id="hb-about-desc"></div>
-            <ul class="hotel-contact-list" id="hb-about-contact"></ul>
-          </div>
-          <div class="hotel-overview__photos" id="hb-about-photos"></div>
-        </div>
-      </div>
-
-      <!-- Amenities -->
-      <div class="hotel-section hotel-section--grey" id="hb-amenities">
-        <div class="hotel-container">
-          <p class="hotel-eyebrow">Facilities</p>
-          <h2 class="hotel-h2">Hotel amenities</h2>
-          <ul class="hotel-amenity-grid" id="hb-amenity-grid"></ul>
-        </div>
-      </div>
-
-      <!-- Featured rooms -->
-      <div class="hotel-section" id="hb-featured">
-        <div class="hotel-container">
-          <div class="hotel-section__head">
-            <div>
-              <p class="hotel-eyebrow">Stay with us</p>
-              <h2 class="hotel-h2">Our rooms</h2>
+            <div class="hotel-search__field">
+              <label for="hb-checkout">Check-out</label>
+              <input type="date" id="hb-checkout" name="checkout" required>
             </div>
-            <a href="#rooms" data-hb-route="rooms" class="hotel-link">View all rooms →</a>
-          </div>
-          <div class="hotel-room-grid" id="hb-featured-grid"></div>
+            <div class="hotel-search__field hotel-search__field--guests">
+              <label for="hb-guests-btn">Rooms &amp; Guests</label>
+              <button type="button" class="hotel-guests-btn" id="hb-guests-btn" aria-haspopup="true" aria-expanded="false"
+                aria-controls="hb-guests-pop"></button>
+              <div class="hotel-guests-pop" id="hb-guests-pop" hidden>
+                <div class="hotel-counter" data-hb-counter="rooms">
+                  <div><strong>Rooms</strong></div>
+                  <div class="hotel-counter__ctl">
+                    <button type="button" data-hb-step="-1" aria-label="Fewer rooms">−</button>
+                    <output data-hb-value>1</output>
+                    <button type="button" data-hb-step="1" aria-label="More rooms">+</button>
+                  </div>
+                </div>
+                <div class="hotel-counter" data-hb-counter="adults">
+                  <div><strong>Adults</strong><small>Age 13+</small></div>
+                  <div class="hotel-counter__ctl">
+                    <button type="button" data-hb-step="-1" aria-label="Fewer adults">−</button>
+                    <output data-hb-value>2</output>
+                    <button type="button" data-hb-step="1" aria-label="More adults">+</button>
+                  </div>
+                </div>
+                <div class="hotel-counter" data-hb-counter="children">
+                  <div><strong>Children</strong><small>Age 0–12</small></div>
+                  <div class="hotel-counter__ctl">
+                    <button type="button" data-hb-step="-1" aria-label="Fewer children">−</button>
+                    <output data-hb-value>0</output>
+                    <button type="button" data-hb-step="1" aria-label="More children">+</button>
+                  </div>
+                </div>
+                <button type="button" class="hotel-btn hotel-btn--primary hotel-btn--block"
+                  id="hb-guests-done">Done</button>
+              </div>
+            </div>
+            <button type="submit" class="hotel-btn hotel-btn--primary hotel-search__submit">Book</button>
+            <p class="hotel-search__error" id="hb-search-error" role="alert" hidden></p>
+          </form>
         </div>
       </div>
 
-      <!-- Gallery -->
-      <div class="hotel-section hotel-section--grey" id="hb-gallery-section">
-        <div class="hotel-container">
-          <p class="hotel-eyebrow">Gallery</p>
-          <h2 class="hotel-h2">Explore the property</h2>
-          <div class="hotel-gallery" id="hb-gallery" data-hb-gallery="property"></div>
+      <!-- Section tabs -->
+      <div class="hx-tabs">
+        <nav class="hotel-container hx-tabs__inner" id="hb-section-tabs" aria-label="Page sections"></nav>
+      </div>
+
+      <!-- Overview + featured services -->
+      <div class="hx-section hx-section--grey" id="hb-about">
+        <div class="hotel-container hx-overview">
+          <div class="hx-overview__main">
+            <h2 class="hx-h2" id="hb-about-title"></h2>
+            <div class="hotel-rich hx-overview__text" id="hb-about-desc"></div>
+            <div class="hx-highlights" id="hb-highlights"></div>
+          </div>
+          <aside class="hx-services" id="hb-amenities">
+            <h3 class="hx-services__title" id="hb-services-title"></h3>
+            <ul class="hx-services__list" id="hb-amenity-grid"></ul>
+            <button type="button" class="hx-pill hx-pill--sm" id="hb-services-more" hidden>See more</button>
+          </aside>
         </div>
       </div>
+
+      <!-- Room types -->
+      <div class="hx-section hx-section--grey" id="hb-featured">
+        <div class="hotel-container">
+          <div class="hx-head">
+            <h2 class="hx-h2">Room types</h2>
+            <a href="#rooms" data-hb-route="rooms" class="hx-pill">See more</a>
+          </div>
+          <div class="hx-rooms" id="hb-featured-grid"></div>
+        </div>
+      </div>
+
+      <!-- Quick facts -->
+      <div class="hx-section hx-section--grey" id="hb-facts">
+        <div class="hotel-container">
+          <h2 class="hx-h2">Quick Facts</h2>
+          <p class="hx-sub" id="hb-facts-sub"></p>
+          <div class="hx-facts" id="hb-facts-table"></div>
+        </div>
+      </div>
+
+      <!-- Feature sections + offers (rendered in order) -->
+      <div id="hb-features"></div>
+
+      <!-- Attractions -->
+      <div class="hx-section hx-section--grey" id="hb-attractions">
+        <div class="hotel-container">
+          <h2 class="hx-h2" id="hb-attractions-title"></h2>
+          <div class="hx-attractions" id="hb-attractions-grid"></div>
+          <div class="hx-center" id="hb-attractions-map"></div>
+        </div>
+      </div>
+
+      <!-- Directions -->
+      <div class="hx-section hx-section--dark" id="hb-directions">
+        <div class="hotel-container">
+          <h2 class="hx-h2" id="hb-directions-title"></h2>
+          <div class="hx-directions" id="hb-directions-list"></div>
+          <div class="hx-center"><a href="#home" data-hb-scroll="hb-footer" class="hx-pill hx-pill--light">Contact us</a></div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="hx-section" id="hb-faq">
+        <div class="hotel-container">
+          <h2 class="hx-h2">Frequently Asked Questions</h2>
+          <div class="hx-faq-tabs" id="hb-faq-tabs" role="tablist"></div>
+          <div id="hb-faq-list"></div>
+        </div>
+      </div>
+
+      <!-- Promo banner -->
+      <div class="hx-promo" id="hb-promo"></div>
     </section>
 
     <!-- ============ SEARCH RESULTS VIEW ============ -->
@@ -298,11 +339,12 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="hotel-footer" id="hb-footer">
+  <footer class="hotel-footer hx-footer" id="hb-footer">
     <div class="hotel-container hotel-footer__grid">
       <div>
         <h3 class="hotel-footer__title" id="hb-foot-name"></h3>
         <p id="hb-foot-address"></p>
+        <p class="hx-footer__note" id="hb-foot-note"></p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -310,12 +352,15 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul>
+        <ul id="hb-foot-links">
           <li><a href="#home" data-hb-route="home">Home</a></li>
           <li><a href="#rooms" data-hb-route="rooms">Rooms</a></li>
-          <li><a href="#home" data-hb-scroll="hb-amenities">Amenities</a></li>
-          <li><a href="#home" data-hb-scroll="hb-gallery-section">Gallery</a></li>
+          <li><a href="/my-bookings">My reservations</a></li>
         </ul>
+      </div>
+      <div id="hb-foot-social-wrap">
+        <h4>Social media</h4>
+        <ul class="hx-social" id="hb-foot-social"></ul>
       </div>
     </div>
     <div class="hotel-container hotel-footer__bottom">
