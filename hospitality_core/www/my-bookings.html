@@ -3,11 +3,12 @@
 {% endblock %}
 
 {% block style %}
+<link rel="stylesheet" href="/assets/hospitality_core/css/home.css">
 <link rel="stylesheet" href="/assets/hospitality_core/css/my-bookings.css">
 {% endblock %}
 
 {% block page_content %}
-<div id="hotel-booking-app" class="hotel-app hc-page" data-view="account">
+<div id="hotel-booking-app" class="hotel-app hc-page" data-view="account" data-csrf="{{ hb_csrf or '' }}" data-hc-page="bookings">
 
   <header class="hotel-header" id="hb-header">
     <div class="hotel-container hotel-header__inner">
@@ -22,28 +23,58 @@
       <nav class="hotel-nav" id="hb-nav" aria-label="Main">
         <a href="/home" class="hotel-nav__link">Home</a>
         <a href="/home#rooms" class="hotel-nav__link">Explore Rooms</a>
-        <a href="/home" class="hotel-nav__link">About</a>
+        <a href="/my-profile" class="hotel-nav__link" data-hc-nav="profile">My profile</a>
         <a href="#hb-footer" class="hotel-nav__link">Contact</a>
-        <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book Now</a>
+        <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book</a>
         <span class="hotel-auth-nav" id="hb-auth-nav"></span>
       </nav>
     </div>
   </header>
 
   <main class="hotel-main">
-    <div class="hotel-container hc-page__body">
-      <h2 class="hotel-h2">My Bookings</h2>
-      <div id="hc-bookings">
-        <p class="hotel-muted">Loading&hellip;</p>
+    <div class="hc-band">
+      <div class="hotel-container">
+        <nav class="hc-crumbs" aria-label="Breadcrumb"><a href="/home">Home</a><span>›</span><span>My reservations</span></nav>
+        <h1>My reservations</h1>
+        <p>View and track all your stays with us.</p>
       </div>
+    </div>
+    <div class="hotel-container hc-layout">
+        <aside class="hc-side">
+          <div class="hc-side__card">
+            <span class="hc-avatar" id="hc-avatar">?</span>
+            <strong id="hc-side-name"></strong>
+            <small id="hc-side-email"></small>
+          </div>
+          <nav class="hc-side__nav" aria-label="Account">
+            <a href="/my-bookings" data-hc-nav="bookings">My reservations</a>
+            <a href="/my-profile" data-hc-nav="profile">My profile</a>
+            <a href="/update-password">Change password</a>
+            <a href="#" data-hb-logout>Logout</a>
+          </nav>
+          <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--block">Book a new stay</a>
+        </aside>
+        <section class="hc-content">
+          <div class="hc-toolbar">
+            <div class="hc-filters" id="hc-filters" role="tablist">
+              <button type="button" class="hc-filter is-active" data-hc-filter="upcoming">Upcoming</button>
+              <button type="button" class="hc-filter" data-hc-filter="stay">In house</button>
+              <button type="button" class="hc-filter" data-hc-filter="past">Past</button>
+              <button type="button" class="hc-filter" data-hc-filter="cancelled">Cancelled</button>
+              <button type="button" class="hc-filter" data-hc-filter="all">All</button>
+            </div>
+          </div>
+          <div id="hc-bookings" aria-live="polite"><p class="hotel-muted">Loading&hellip;</p></div>
+        </section>
     </div>
   </main>
 
-  <footer class="hotel-footer" id="hb-footer">
+  <footer class="hotel-footer hx-footer" id="hb-footer">
     <div class="hotel-container hotel-footer__grid">
       <div>
         <h3 class="hotel-footer__title" id="hb-foot-name"></h3>
         <p id="hb-foot-address"></p>
+        <p class="hx-footer__note" id="hb-foot-note"></p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -54,9 +85,13 @@
         <ul>
           <li><a href="/home">Home</a></li>
           <li><a href="/home#rooms">Rooms</a></li>
-          <li><a href="/my-bookings">My Bookings</a></li>
-          <li><a href="/my-profile">My Profile</a></li>
+          <li><a href="/my-bookings">My reservations</a></li>
+          <li><a href="/my-profile">My profile</a></li>
         </ul>
+      </div>
+      <div id="hb-foot-social-wrap" hidden>
+        <h4>Social media</h4>
+        <ul class="hx-social" id="hb-foot-social"></ul>
       </div>
     </div>
     <div class="hotel-container hotel-footer__bottom">

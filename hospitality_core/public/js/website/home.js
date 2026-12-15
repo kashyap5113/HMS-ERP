@@ -21,6 +21,9 @@
    * 2. API LAYER
    * ===================================================================== */
   function csrfToken() {
+    const app = document.getElementById("hotel-booking-app");
+    const fromPage = app && app.dataset.csrf;
+    if (fromPage && fromPage !== "None") return fromPage;
     return (window.frappe && window.frappe.csrf_token && window.frappe.csrf_token !== "None") ? window.frappe.csrf_token : "";
   }
 
@@ -101,7 +104,8 @@
       hotel_name: h.name, property_short_description: h.short_description, property_description: h.description,
       hotel_logo: h.logo, cover_image: h.cover_image, star_rating: h.star_rating, contact_number: h.contact_number,
       email_address: h.email, website: h.website, address_line: h.address_line, city: h.city, state: h.state,
-      country: h.country, postal_code: h.postal_code, google_maps_url: h.google_maps_url
+      country: h.country, postal_code: h.postal_code, google_maps_url: h.google_maps_url,
+      details: h.details || {}
     };
   }
   function mapRoom(r) {
@@ -152,6 +156,11 @@
     bed: "M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9",
     area: "M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3",
     eye: "M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    bus: "M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M7 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM15 18a2 2 0 1 0 4 0 2 2 0 0 0-4 0z",
+    train: "M4 3h16v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 11h16M12 3v8M8 22l2-4M16 22l-2-4M8 15h.01M16 15h.01",
+    landmark: "M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z",
+    tree: "M12 22v-7M17 8A5 5 0 0 0 7 8a4 4 0 0 0-1 7.9h12A4 4 0 0 0 17 8z",
+    shopping: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0",
     pin: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     mail: "M2 4h20v16H2zM22 6l-10 7L2 6",
     globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
@@ -576,58 +585,241 @@
     }
     function renderHome() {
       const p = state.profile || {};
+      const d = p.details || {};
       const name = p.hotel_name || "";
       const loc = [p.city, p.state, p.country].filter(Boolean).join(", ");
+      const contact = contactItems(p);
+      const photos = sortImages(state.propertyImages);
+      const allPhotos = photos.map(function (i) { return { src: i.image, caption: i.image_caption || "" }; });
+      const cover = p.cover_image || (photos[0] && photos[0].image);
+      if (cover && !allPhotos.some(function (x) { return x.src === cover; })) allPhotos.unshift({ src: cover, caption: name });
+      state.galleries.about = allPhotos;
+      const ctaLink = function (label, link, cls) {
+        if (!label) return "";
+        link = link || "#home";
+        if (/^#hb-|^#section-/.test(link)) return '<a href="#home" data-hb-scroll="' + esc(link.slice(1)) + '" class="' + cls + '">' + esc(label) + "</a>";
+        if (/^#/.test(link)) return '<a href="' + esc(link) + '" class="' + cls + '">' + esc(label) + "</a>";
+        return '<a href="' + esc(safeUrl(link)) + '" class="' + cls + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+      };
+      const show = function (id, on) { $(id).hidden = !on; };
+
+      /* header + title */
       $("hb-brand-name").textContent = name;
       if (name) document.title = name;
-      if (p.hotel_logo) { $("hb-logo").src = p.hotel_logo; $("hb-logo").alt = name + " logo"; $("hb-logo").hidden = false; }
-      const primary = sortImages(state.propertyImages)[0];
-      const cover = p.cover_image || (primary && primary.image);
-      const heroImg = $("hb-hero-img");
-      heroImg.hidden = !cover;
-      if (cover) { heroImg.src = cover; heroImg.alt = name; }
+      if (p.hotel_logo) {
+        ["hb-logo"].forEach(function (id) { $(id).src = p.hotel_logo; $(id).alt = name + " logo"; $(id).hidden = false; });
+      }
+      $("hb-crumbs").innerHTML = ['<a href="#home" data-hb-route="home">Home</a>'].concat(
+        [p.country, p.state, p.city].filter(Boolean).map(function (x) { return "<span>" + esc(x) + "</span>"; }),
+        name ? ["<strong>" + esc(name) + "</strong>"] : []).join('<span class="hx-crumbs__sep">›</span>');
       $("hb-hero-title").textContent = name;
       $("hb-hero-stars").innerHTML = stars(p.star_rating);
       $("hb-hero-stars").setAttribute("aria-label", p.star_rating ? p.star_rating + " star hotel" : "");
-      $("hb-hero-loc").innerHTML = loc ? icon("pin") + "<span>" + esc(loc) + "</span>" : "";
+
+      /* hero mosaic */
+      const side = allPhotos.slice(1, 3);
+      $("hb-hero-main").innerHTML = cover
+        ? '<button type="button" class="hx-hero__img" data-hb-open="about" data-hb-index="0" aria-label="Open gallery">' + img(cover, name, "60vw", true) + "</button>" +
+          (allPhotos.length > 1 ? '<button type="button" class="hx-gallery-btn" data-hb-open="about" data-hb-index="0">' + icon("eye") + "See the gallery (" + allPhotos.length + ")</button>" : "")
+        : "";
+      $("hb-hero-side").innerHTML = side.map(function (ph, i) {
+        return '<button type="button" class="hx-hero__img" data-hb-open="about" data-hb-index="' + (i + 1) + '" aria-label="Open photo">' + img(ph.src, ph.caption, "25vw") + "</button>";
+      }).join("");
+      $("hb-hero-side").hidden = !side.length;
+      $("hb-hero").classList.toggle("hx-hero--noside", !side.length);
       $("hb-hero-desc").textContent = p.property_short_description || "";
+      $("hb-hero-loc").innerHTML = contact.address ? icon("pin") + "<span>" + esc(contact.address) + "</span>" : "";
+      const available = state.propertyAmenities.filter(function (a) { return a.is_available; });
+      $("hb-hero-tags").innerHTML = available.slice(0, 3).map(function (a) { return '<span class="hx-tag">' + icon(a.icon_name) + esc(a.amenity) + "</span>"; }).join("");
+      const qf = d.quick_facts || {};
+      $("hb-hero-times").innerHTML = [qf.check_in_time ? "<span><strong>Check-in:</strong> " + esc(qf.check_in_time) + "</span>" : "",
+        qf.check_out_time ? "<span><strong>Check-out:</strong> " + esc(qf.check_out_time) + "</span>" : ""].join("");
       $("hb-dest").value = loc || name;
-      $("hb-dest").readOnly = true;
-      $("hb-dest-list").innerHTML = "";
 
-      $("hb-about-title").textContent = name;
-      $("hb-about-rating").innerHTML = (p.star_rating ? '<span class="hotel-stars">' + stars(p.star_rating) + "</span><span>" + esc(p.star_rating) + "-star property</span>" : "") +
-        (loc ? "<span>· " + esc(loc) + "</span>" : "");
-      const desc = sanitizeHtml(p.property_description);
-      $("hb-about-desc").innerHTML = desc || (p.property_short_description ? "<p>" + esc(p.property_short_description) + "</p>" : "");
-      const contact = contactItems(p);
-      $("hb-about-contact").innerHTML = contact.items.map(function (c) { return "<li>" + c.html + "</li>"; }).join("");
-
-      const photos = sortImages(state.propertyImages);
-      state.galleries.about = photos.map(function (i) { return { src: i.image, caption: i.image_caption || "" }; });
-      $("hb-about-photos").innerHTML = photos.slice(0, 3).map(function (ph, i) {
-        return '<button type="button" data-hb-open="about" data-hb-index="' + i + '" aria-label="Open photo: ' + esc(ph.image_caption || "property") + '">' +
-          img(ph.image, ph.image_caption, i === 0 ? "(max-width: 900px) 100vw, 40vw" : "(max-width: 900px) 50vw, 25vw") + "</button>";
+      /* overview */
+      $("hb-about-title").textContent = d.overview_title || name;
+      const overview = sanitizeHtml(d.overview_text) || sanitizeHtml(p.property_description);
+      $("hb-about-desc").innerHTML = overview || (p.property_short_description ? "<p>" + esc(p.property_short_description) + "</p>" : "");
+      $("hb-highlights").innerHTML = (d.highlights || []).map(function (h) {
+        return '<div class="hx-highlight"><span class="hx-highlight__icon">' + icon(h.icon) + "</span><p>" + esc(h.title) + "</p>" +
+          ctaLink(h.button_label, h.button_link, "hx-pill hx-pill--sm") + "</div>";
       }).join("");
-      $("hb-about-photos").hidden = !photos.length;
+      $("hb-services-title").textContent = d.featured_services_title || "Featured services";
+      const SERVICE_LIMIT = 5;
+      const renderServices = function (all) {
+        $("hb-amenity-grid").innerHTML = (all ? available : available.slice(0, SERVICE_LIMIT)).map(function (a) {
+          return '<li title="' + esc(a.additional_information) + '">' + icon("check") + "<span>" + esc(a.amenity) + "</span></li>";
+        }).join("");
+        $("hb-services-more").hidden = all || available.length <= SERVICE_LIMIT;
+      };
+      renderServices(false);
+      $("hb-services-more").onclick = function () { renderServices(true); };
+      show("hb-amenities", available.length);
 
-      const amenities = state.propertyAmenities.filter(function (a) { return a.is_available; });
-      $("hb-amenity-grid").innerHTML = amenities.map(function (a) {
-        return '<li title="' + esc(a.additional_information) + '"><span class="hotel-icon-wrap">' + icon(a.icon_name) + "</span>" + esc(a.amenity) + "</li>";
+      /* rooms */
+      $("hb-featured-grid").innerHTML = state.rooms.map(function (r) {
+        const facts = [r.bed_configuration, r.room_area ? r.room_area + " sq. ft." : "", r.max_occupancy ? "Up to " + plural(r.max_occupancy, "guest") : ""].filter(Boolean);
+        return '<article class="hx-room">' + img(coverOf(r), r.room_type_name, "(max-width: 640px) 100vw, 300px") +
+          '<div class="hx-room__body"><h3>' + esc(r.room_type_name) + "</h3>" +
+          (facts.length ? "<small>" + esc(facts.join(" | ")) + "</small>" : "") +
+          (r.starting_price ? '<small class="hx-room__price">From ' + money(r.starting_price) + " / night</small>" : "") +
+          '<button type="button" class="hotel-btn hotel-btn--primary hotel-btn--sm hotel-btn--block" data-hb-room="' + esc(r.name) + '">Book room</button></div></article>';
+      }).join("") || '<div class="hotel-empty"><strong>Rooms coming soon</strong>Please check back later.</div>';
+
+      /* quick facts */
+      const timeCell = [qf.check_in_time ? "Check-in: " + qf.check_in_time : "", qf.check_out_time ? "Check-out: " + qf.check_out_time : ""].filter(Boolean);
+      const facts = [
+        ["Check-in and check-out", timeCell.map(esc).join("<br>")],
+        ["Rooms", esc(qf.rooms)],
+        ["Meeting spaces", esc(qf.meeting_spaces)],
+        ["Parking details", esc(qf.parking)],
+        ["Location", esc(qf.location)]
+      ].filter(function (f) { return f[1]; });
+      $("hb-facts-sub").textContent = "Essential information for your upcoming stay at " + name + ".";
+      $("hb-facts-table").innerHTML = facts.map(function (f) { return '<div class="hx-facts__col"><div class="hx-facts__head">' + esc(f[0]) + '</div><div class="hx-facts__cell">' + f[1] + "</div></div>"; }).join("");
+      show("hb-facts", facts.length);
+
+      /* feature sections with offers after the second one */
+      const sections = d.sections || [];
+      const featureHtml = function (s, i) {
+        return '<div class="hx-section" id="section-' + i + '"><div class="hotel-container hx-feature' + (i % 2 ? " hx-feature--rev" : "") + '">' +
+          (s.image ? '<div class="hx-feature__media">' + img(s.image, s.title, "(max-width: 900px) 100vw, 50vw") + "</div>" : "") +
+          '<div class="hx-feature__text"><h2 class="hx-h2">' + esc(s.title) + '</h2><div class="hotel-rich">' + sanitizeHtml(s.description) + "</div>" +
+          ctaLink(s.button_label, s.button_link, "hotel-btn hotel-btn--primary hotel-btn--sm") + "</div></div></div>";
+      };
+      const offers = d.offers || [];
+      const offersHtml = offers.length ? '<div class="hx-section hx-section--grey" id="hb-offers"><div class="hotel-container">' +
+        '<div class="hx-head"><h2 class="hx-h2">Offers and packages</h2></div><div class="hx-offers">' +
+        offers.map(function (o) {
+          return '<article class="hx-offer"><div class="hx-offer__text"><h3>' + esc(o.title) + "</h3>" +
+            (o.description ? "<p>" + esc(o.description) + "</p>" : "") +
+            (o.price ? '<p class="hx-offer__price"><small>From</small> <strong>' + money(o.price) + "</strong>" + (o.price_suffix ? " <small>/" + esc(o.price_suffix) + "</small>" : "") + "</p>" : "") +
+            "</div>" + '<div class="hx-offer__media">' + (o.image ? img(o.image, o.title, "200px") : "") +
+            ctaLink(o.button_label || "Book now", o.button_link || "#hb-search", "hotel-btn hotel-btn--primary hotel-btn--sm") + "</div></article>";
+        }).join("") + "</div></div></div>" : "";
+      $("hb-features").innerHTML = sections.slice(0, 2).map(featureHtml).join("") + offersHtml +
+        sections.slice(2).map(function (s, i) { return featureHtml(s, i + 2); }).join("");
+
+      /* attractions */
+      const attractions = d.attractions || [];
+      $("hb-attractions-title").textContent = "Attractions close to " + name;
+      $("hb-attractions-grid").innerHTML = attractions.map(function (a) {
+        const title = a.map_url ? '<a href="' + esc(safeUrl(a.map_url)) + '" target="_blank" rel="noopener">' + esc(a.name) + "</a>" : esc(a.name);
+        return '<article class="hx-attraction"><span class="hx-attraction__icon">' + icon(a.icon || "pin") + "</span><h3>" + title + "</h3>" +
+          (a.distance ? '<span class="hx-attraction__dist">' + esc(a.distance) + "</span>" : "") +
+          (a.description ? "<p>" + esc(a.description) + "</p>" : "") + "</article>";
       }).join("");
-      $("hb-amenities").hidden = !amenities.length;
+      const mapUrl = d.attractions_map_url || p.google_maps_url;
+      $("hb-attractions-map").innerHTML = mapUrl ? '<a class="hotel-btn hotel-btn--primary hotel-btn--sm" href="' + esc(safeUrl(mapUrl)) + '" target="_blank" rel="noopener">' + icon("pin") + "See all attractions on a map</a>" : "";
+      show("hb-attractions", attractions.length);
+      $("hb-nav-attractions").hidden = !attractions.length;
 
-      $("hb-featured-grid").innerHTML = state.rooms.map(roomCard).join("") ||
-        '<div class="hotel-empty"><strong>Rooms coming soon</strong>Please check back later.</div>';
+      /* directions */
+      const dirs = d.directions || [];
+      $("hb-directions-title").textContent = "How to get to " + name;
+      $("hb-directions-list").innerHTML = dirs.map(function (r) {
+        const modes = [["By car/taxi", r.by_car], ["On foot", r.on_foot], ["By public transport", r.by_public_transport]].filter(function (m) { return m[1]; });
+        return '<div class="hx-direction"><div class="hx-direction__from">' + icon(r.icon || "car") + "<strong>From " + esc(r.from) + "</strong></div>" +
+          '<div class="hx-direction__how">' + modes.map(function (m) { return "<p><strong>" + m[0] + ":</strong><br>" + esc(m[1]) + "</p>"; }).join("") + "</div></div>";
+      }).join("");
+      show("hb-directions", dirs.length);
 
-      $("hb-gallery-section").hidden = !renderGallery($("hb-gallery"), "property", state.propertyImages, "");
+      /* faq */
+      const faqs = d.faqs || [];
+      const cats = faqs.reduce(function (acc, f) { if (acc.indexOf(f.category) < 0) acc.push(f.category); return acc; }, []);
+      const renderFaq = function (cat) {
+        $("hb-faq-tabs").innerHTML = cats.length > 1 ? cats.map(function (c) {
+          return '<button type="button" role="tab" class="hx-faq-tab' + (c === cat ? " is-active" : "") + '" aria-selected="' + (c === cat) + '" data-hb-faq="' + esc(c) + '">' + esc(c) + "</button>";
+        }).join("") : "";
+        $("hb-faq-list").innerHTML = '<h3 class="hx-faq-cat">' + esc(cat) + "</h3>" + faqs.filter(function (f) { return f.category === cat; }).map(function (f, i) {
+          return '<details class="hx-faq"' + (i === 0 ? " open" : "") + "><summary>" + esc(f.question) + "</summary><p>" + esc(f.answer) + "</p></details>";
+        }).join("");
+      };
+      if (cats.length) renderFaq(cats[0]);
+      $("hb-faq-tabs").onclick = function (e) { const b = e.target.closest("[data-hb-faq]"); if (b) renderFaq(b.dataset.hbFaq); };
+      show("hb-faq", faqs.length);
 
+      /* promo */
+      const pr = d.promo || {};
+      $("hb-promo").innerHTML = (pr.title || pr.text) ? (pr.image ? img(pr.image, pr.title, "100vw") : "") +
+        '<div class="hotel-container hx-promo__inner"><div class="hx-promo__box">' + (pr.title ? "<h2>" + esc(pr.title) + "</h2>" : "") +
+        (pr.text ? "<p>" + esc(pr.text) + "</p>" : "") + ctaLink(pr.button_label, pr.button_link, "hotel-btn hotel-btn--primary hotel-btn--sm") + "</div></div>" : "";
+      $("hb-promo").classList.toggle("hx-promo--noimg", !pr.image);
+      show("hb-promo", pr.title || pr.text);
+
+      /* section tabs (only for sections that are shown) */
+      const tabs = [["hb-about", "Overview"], ["hb-featured", "Rooms"], ["hb-amenities", "Services"]]
+        .concat(sections.map(function (s, i) { return ["section-" + i, s.menu_label || s.title]; }))
+        .concat([["hb-offers", "Offers"], ["hb-attractions", "Nearby Attractions"], ["hb-faq", "FAQ"], ["hb-footer", "Contact"]])
+        .filter(function (t) { const el = $(t[0]); return el && !el.hidden; })
+        .sort(function (a, b) { return $(a[0]).compareDocumentPosition($(b[0])) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+      $("hb-section-tabs").innerHTML = tabs.map(function (t, i) {
+        return '<a href="#home" data-hb-scroll="' + t[0] + '" class="hx-tab' + (i === 0 ? " is-active" : "") + '">' + esc(t[1]) + "</a>";
+      }).join("");
+      setupScrollSpy();
+
+      /* footer */
       $("hb-foot-name").textContent = name;
       $("hb-foot-name2").textContent = name;
       $("hb-foot-year").textContent = new Date().getFullYear();
       $("hb-foot-address").textContent = contact.address;
+      $("hb-foot-note").textContent = d.footer_note || "";
       $("hb-foot-contact").innerHTML = contact.items.filter(function (c) { return c.kind !== "address"; })
         .map(function (c) { return "<li>" + c.html.replace(/<svg[\s\S]*?<\/svg>/, "") + "</li>"; }).join("");
+      const social = d.social_links || [];
+      $("hb-foot-social").innerHTML = social.map(function (s) {
+        return '<li><a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener">' + esc(s.platform) + "</a></li>";
+      }).join("");
+      $("hb-foot-social-wrap").hidden = !social.length;
+    }
+
+    /* Highlight the section tab (and header link) of the section currently on screen. */
+    let spyTicking = false;
+    function updateScrollSpy() {
+      spyTicking = false;
+      if (parseRoute().view !== "home") return;
+      const tabs = Array.from(root.querySelectorAll("#hb-section-tabs [data-hb-scroll]"));
+      if (!tabs.length) return;
+      const header = $("hb-header"), bar = root.querySelector(".hx-tabs");
+      const line = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 40;
+      const atBottom = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4;
+      let current = null, best = -Infinity;
+      tabs.forEach(function (t) {
+        const el = $(t.dataset.hbScroll);
+        if (!el || el.hidden) return;
+        const top = el.getBoundingClientRect().top;
+        if (top <= line && top > best) { best = top; current = t.dataset.hbScroll; }
+      });
+      if (atBottom) current = tabs[tabs.length - 1].dataset.hbScroll;
+      if (!current) current = tabs[0].dataset.hbScroll;
+      tabs.forEach(function (t) {
+        const on = t.dataset.hbScroll === current;
+        if (on && !t.classList.contains("is-active")) {
+          const box = t.parentElement;
+          box.scrollTo({ left: t.offsetLeft - box.clientWidth / 2 + t.offsetWidth / 2, behavior: "smooth" });
+        }
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-current", on ? "true" : "false");
+      });
+      // header menu: Home at the top, Overview / Attractions / Contact while those sections are on screen
+      const headerLinks = root.querySelectorAll(".hotel-nav__link");
+      let headerMatch = false;
+      headerLinks.forEach(function (a) {
+        const on = !!a.dataset.hbScroll && a.dataset.hbScroll === current;
+        if (on) headerMatch = true;
+        a.classList.toggle("is-active", on);
+      });
+      if (!headerMatch) headerLinks.forEach(function (a) { if (a.dataset.hbRoute === "home") a.classList.add("is-active"); });
+    }
+    function setupScrollSpy() {
+      if (!state.spyBound) {
+        state.spyBound = true;
+        window.addEventListener("scroll", function () {
+          if (!spyTicking) { spyTicking = true; window.requestAnimationFrame(updateScrollSpy); }
+        }, { passive: true });
+        window.addEventListener("resize", updateScrollSpy);
+      }
+      updateScrollSpy();
     }
 
     function roomFacts(r) {
@@ -1282,7 +1474,9 @@
       if (e.target.closest("[data-hb-logout]")) {
         e.preventDefault();
         fetch("/api/method/logout", { method: "POST", credentials: "same-origin", headers: { "X-Frappe-CSRF-Token": csrfToken() } })
-          .finally(function () { try { sessionStorage.removeItem(PENDING_KEY); } catch (x) {} window.location.reload(); });
+          .then(function (r) { if (!r.ok) throw new Error("logout " + r.status); })
+          .then(function () { try { sessionStorage.removeItem(PENDING_KEY); } catch (x) {} window.location.replace("/home"); })
+          .catch(function () { window.alert("Could not log out. Please refresh the page and try again."); });
       }
     });
     authDlg.addEventListener("click", function (e) { if (e.target === authDlg) authDlg.close(); });
@@ -1327,7 +1521,7 @@
       } catch (err) {
         state.unavailable = true;
         notice(err.message || "Online booking is not available at the moment.");
-        ["hb-search", "hb-about", "hb-amenities", "hb-featured", "hb-gallery-section"].forEach(function (id) { $(id).hidden = true; });
+        ["hb-search", "hb-hero", "hb-about", "hb-featured", "hb-facts", "hb-features", "hb-attractions", "hb-directions", "hb-faq", "hb-promo"].forEach(function (id) { $(id).hidden = true; });
         $("hb-hero-title").textContent = "Online booking is unavailable";
         $("hb-hero-desc").textContent = err.message || "";
         root.querySelectorAll("[data-hb-scroll='hb-search'], [data-hb-route='rooms']").forEach(function (el) { el.hidden = true; });

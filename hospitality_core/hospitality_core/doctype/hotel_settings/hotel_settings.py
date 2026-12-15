@@ -38,7 +38,7 @@ class HotelSettings(Document):
     #     self.validate_publishing()
 
     def validate_property_profile(self):
-        for field in ("hotel_logo", "cover_image"):
+        for field in ("hotel_logo", "cover_image", "promo_image"):
             validate_file_reference(self.get(field), self.meta.get_label(field))
         if self.latitude and not -90 <= flt(self.latitude) <= 90:
             frappe.throw(_("Latitude must be between -90 and 90."))

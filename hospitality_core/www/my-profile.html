@@ -3,11 +3,12 @@
 {% endblock %}
 
 {% block style %}
+<link rel="stylesheet" href="/assets/hospitality_core/css/home.css">
 <link rel="stylesheet" href="/assets/hospitality_core/css/my-profile.css">
 {% endblock %}
 
 {% block page_content %}
-<div id="hotel-booking-app" class="hotel-app hc-page" data-view="account">
+<div id="hotel-booking-app" class="hotel-app hc-page" data-view="account" data-csrf="{{ hb_csrf or '' }}" data-hc-page="profile">
 
   <header class="hotel-header" id="hb-header">
     <div class="hotel-container hotel-header__inner">
@@ -22,39 +23,64 @@
       <nav class="hotel-nav" id="hb-nav" aria-label="Main">
         <a href="/home" class="hotel-nav__link">Home</a>
         <a href="/home#rooms" class="hotel-nav__link">Explore Rooms</a>
-        <a href="/home" class="hotel-nav__link">About</a>
+        <a href="/my-profile" class="hotel-nav__link" data-hc-nav="profile">My profile</a>
         <a href="#hb-footer" class="hotel-nav__link">Contact</a>
-        <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book Now</a>
+        <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--sm">Book</a>
         <span class="hotel-auth-nav" id="hb-auth-nav"></span>
       </nav>
     </div>
   </header>
 
   <main class="hotel-main">
-    <div class="hotel-container hc-page__body">
-      <h2 class="hotel-h2">My Profile</h2>
-      <form class="hotel-form hc-profile" id="hc-profile-form" novalidate>
-        <div class="hotel-form__grid">
-          <label class="hotel-form__full">Email<input type="email" id="p-email" readonly></label>
-          <label class="hotel-form__full">Full name<input type="text" id="p-name" autocomplete="name" required
-              minlength="2" maxlength="140"></label>
-          <label class="hotel-form__full">Contact number<input type="tel" id="p-phone" autocomplete="tel"
-              pattern="[0-9+()\-\s]{7,20}"></label>
-        </div>
-        <p class="hotel-form__error" id="p-msg" role="alert" hidden></p>
-        <div class="hc-profile__actions">
-          <button type="submit" class="hotel-btn hotel-btn--primary" id="p-save">Save changes</button>
-          <a class="hotel-btn hotel-btn--ghost" href="/update-password">Change password</a>
-        </div>
-      </form>
+    <div class="hc-band">
+      <div class="hotel-container">
+        <nav class="hc-crumbs" aria-label="Breadcrumb"><a href="/home">Home</a><span>›</span><span>My profile</span></nav>
+        <h1>My profile</h1>
+        <p>Manage your personal details and password.</p>
+      </div>
+    </div>
+    <div class="hotel-container hc-layout">
+        <aside class="hc-side">
+          <div class="hc-side__card">
+            <span class="hc-avatar" id="hc-avatar">?</span>
+            <strong id="hc-side-name"></strong>
+            <small id="hc-side-email"></small>
+          </div>
+          <nav class="hc-side__nav" aria-label="Account">
+            <a href="/my-bookings" data-hc-nav="bookings">My reservations</a>
+            <a href="/my-profile" data-hc-nav="profile">My profile</a>
+            <a href="/update-password">Change password</a>
+            <a href="#" data-hb-logout>Logout</a>
+          </nav>
+          <a href="/home" class="hotel-btn hotel-btn--primary hotel-btn--block">Book a new stay</a>
+        </aside>
+        <section class="hc-content">
+          <form class="hotel-form hc-card hc-profile" id="hc-profile-form" novalidate>
+            <h2 class="hc-card__title">Personal details</h2>
+            <p class="hc-card__sub">These details are used for your reservations and invoices.</p>
+            <div class="hc-grid">
+              <label>Full name<input type="text" id="p-name" autocomplete="name" required minlength="2" maxlength="140"></label>
+              <label>Contact number<input type="tel" id="p-phone" autocomplete="tel" pattern="[0-9+()\-\s]{7,20}"></label>
+              <label class="hc-grid__full">Email<input type="email" id="p-email" readonly>
+                <small>Your email is your login and cannot be changed here.</small></label>
+            </div>
+            <p class="hotel-form__error" id="p-msg" role="alert" hidden></p>
+            <div class="hc-profile__actions">
+              <button type="submit" class="hotel-btn hotel-btn--primary" id="p-save">Save changes</button>
+              <a class="hotel-btn hotel-btn--ghost" href="/update-password">Change password</a>
+            </div>
+          </form>
+          <div class="hc-card hc-stats" id="hc-stats" hidden></div>
+        </section>
     </div>
   </main>
 
-  <footer class="hotel-footer" id="hb-footer">
+  <footer class="hotel-footer hx-footer" id="hb-footer">
     <div class="hotel-container hotel-footer__grid">
       <div>
         <h3 class="hotel-footer__title" id="hb-foot-name"></h3>
         <p id="hb-foot-address"></p>
+        <p class="hx-footer__note" id="hb-foot-note"></p>
       </div>
       <div>
         <h4>Contact</h4>
@@ -65,9 +91,13 @@
         <ul>
           <li><a href="/home">Home</a></li>
           <li><a href="/home#rooms">Rooms</a></li>
-          <li><a href="/my-bookings">My Bookings</a></li>
-          <li><a href="/my-profile">My Profile</a></li>
+          <li><a href="/my-bookings">My reservations</a></li>
+          <li><a href="/my-profile">My profile</a></li>
         </ul>
+      </div>
+      <div id="hb-foot-social-wrap" hidden>
+        <h4>Social media</h4>
+        <ul class="hx-social" id="hb-foot-social"></ul>
       </div>
     </div>
     <div class="hotel-container hotel-footer__bottom">

@@ -77,8 +77,8 @@ class HotelPaymentDashboard {
 	refresh() {
 		if (this._loading) return;
 		this._loading = true;
-		frappe.call({ method: HPD + "get_dashboard_data", args: { filters: this.filters() } })
-			.then((r) => this.render(r.message))
+		frappe.xcall(HPD + "get_dashboard_data", { filters: this.filters() })
+			.then((m) => this.render(m))
 			.finally(() => (this._loading = false));
 	}
 
