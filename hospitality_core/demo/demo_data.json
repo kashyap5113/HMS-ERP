@@ -1,0 +1,2004 @@
+{
+ "base_date": "2026-12-14",
+ "settings": {
+  "status_after_maintenance": "Available",
+  "allow_checkin_before_arrival": 0,
+  "require_guest_id_at_checkin": 1,
+  "block_checkout_if_balance": 1,
+  "balance_tolerance": 0.0,
+  "min_billable_nights": 1,
+  "update_stock_on_checkout": 0,
+  "console_refresh_seconds": 60,
+  "hotel_name": "RJ Hotel & Resorts",
+  "property_short_description": "Experience RJ Hotel & Resorts in Rajkot, Gujarat's commercial hub: modern rooms, all-day dining and event spaces for business and leisure travellers.",
+  "property_description": "<p>RJ Hotel &amp; Resorts brings contemporary comfort to the heart of Rajkot. Stylish rooms and suites, a resort-style swimming pool, a 24/7 fitness centre, a spa and versatile banquet halls make it ideal for business trips, family holidays and celebrations.</p>",
+  "hotel_logo": "/files/rj-hotel-logo.jpg",
+  "cover_image": "/files/rj-exterior2.jpg",
+  "star_rating": "4",
+  "contact_number": "+91 98765 43210",
+  "email_address": "reservations@rjhotels.example",
+  "address_line": "150 Feet Ring Road, Near Raiya Circle",
+  "city": "Rajkot",
+  "state": "Gujarat",
+  "country": "India",
+  "postal_code": "360005",
+  "latitude": 22.2916,
+  "longitude": 70.7745,
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=22.2916,70.7745",
+  "overview_title": "A contemporary stay for business and leisure travellers in Rajkot",
+  "overview_text": "<p>Stay with ease at RJ Hotel &amp; Resorts, located on Rajkot's 150 Feet Ring Road. Feel good with modern rooms and suites, versatile event spaces, warm Gujarati hospitality and essential amenities such as a fitness centre, spa and on-site restaurants.</p><p>Our hotel enjoys a strategic location, around 30 minutes from Rajkot International Airport and close to the city's top attractions including the Watson Museum, Kaba Gandhi No Delo and Pradhyuman Zoological Park, making it ideal for both business and leisure travellers.</p>",
+  "featured_services_title": "Featured services",
+  "check_in_time": "14:00:00",
+  "check_out_time": "12:00:00",
+  "meeting_spaces": "3 banquet & meeting halls, capacity up to 500 people",
+  "parking_details": "Free on-site parking for 120 cars",
+  "location_tags": "Business district, City centre, Shopping area, Tourist attractions",
+  "attractions_map_url": "https://www.google.com/maps/search/tourist+attractions+in+Rajkot",
+  "promo_title": "Feel at home",
+  "promo_text": "Find joy in the little things at RJ Hotel & Resorts. Thoughtful extras, good food and contemporary design ensure a happy stay!",
+  "promo_image": "/files/rj-room1.jpg",
+  "promo_button_label": "Book your stay",
+  "promo_button_link": "#hb-search",
+  "footer_note": "Best rates guaranteed when you book directly on our website.",
+  "is_active": 1,
+  "is_published": 1,
+  "website_slug": "rj-hotel-and-resorts",
+  "featured_property": 0,
+  "property_images": [
+   {
+    "image": "/files/rj-exterior2.jpg",
+    "image_caption": "Hotel exterior at night",
+    "image_category": "Exterior",
+    "is_primary_image": 1,
+    "display_order": 1,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-lobby2.jpg",
+    "image_caption": "Poolside view",
+    "image_category": "Pool",
+    "is_primary_image": 0,
+    "display_order": 2,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-pool.jpg",
+    "image_caption": "Swimming pool",
+    "image_category": "Pool",
+    "is_primary_image": 0,
+    "display_order": 3,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-facade.jpg",
+    "image_caption": "Resort courtyard",
+    "image_category": "Exterior",
+    "is_primary_image": 0,
+    "display_order": 4,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-pool2.jpg",
+    "image_caption": "Garden pool",
+    "image_category": "Pool",
+    "is_primary_image": 0,
+    "display_order": 5,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-dining2.jpg",
+    "image_caption": "Spice Route restaurant",
+    "image_category": "Restaurant",
+    "is_primary_image": 0,
+    "display_order": 6,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-gym.jpg",
+    "image_caption": "Fitness centre",
+    "image_category": "Gym",
+    "is_primary_image": 0,
+    "display_order": 7,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-spa.jpg",
+    "image_caption": "Spa therapies",
+    "image_category": "Spa",
+    "is_primary_image": 0,
+    "display_order": 8,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-wedding.jpg",
+    "image_caption": "Grand banquet hall",
+    "image_category": "Conference",
+    "is_primary_image": 0,
+    "display_order": 9,
+    "is_active": 1
+   },
+   {
+    "image": "/files/rj-meeting2.jpg",
+    "image_caption": "Conference hall",
+    "image_category": "Conference",
+    "is_primary_image": 0,
+    "display_order": 10,
+    "is_active": 1
+   }
+  ],
+  "property_amenities": [
+   {
+    "amenity": "Free Wi-Fi",
+    "amenity_code": "FREE_WIFI",
+    "category": "Technology",
+    "icon_name": "wifi",
+    "is_available": 1
+   },
+   {
+    "amenity": "Restaurant",
+    "amenity_code": "RESTAURANT",
+    "category": "Food and Dining",
+    "icon_name": "utensils",
+    "is_available": 1
+   },
+   {
+    "amenity": "Swimming Pool",
+    "amenity_code": "SWIMMING_POOL",
+    "category": "Outdoor",
+    "icon_name": "waves",
+    "is_available": 1
+   },
+   {
+    "amenity": "Gym",
+    "amenity_code": "GYM",
+    "category": "General",
+    "icon_name": "dumbbell",
+    "is_available": 1
+   },
+   {
+    "amenity": "Spa",
+    "amenity_code": "SPA",
+    "category": "General",
+    "icon_name": "flower",
+    "is_available": 1
+   },
+   {
+    "amenity": "Parking",
+    "amenity_code": "PARKING",
+    "category": "General",
+    "icon_name": "car",
+    "is_available": 1
+   },
+   {
+    "amenity": "Room Service",
+    "amenity_code": "ROOM_SERVICE",
+    "category": "Food and Dining",
+    "icon_name": "concierge-bell",
+    "is_available": 1
+   },
+   {
+    "amenity": "Conference Room",
+    "amenity_code": "CONFERENCE_ROOM",
+    "category": "General",
+    "icon_name": "presentation",
+    "is_available": 1
+   },
+   {
+    "amenity": "Airport Transfer",
+    "amenity_code": "AIRPORT_TRANSFER",
+    "category": "General",
+    "icon_name": "plane",
+    "is_available": 1
+   },
+   {
+    "amenity": "Laundry",
+    "amenity_code": "LAUNDRY",
+    "category": "General",
+    "icon_name": "washing-machine",
+    "is_available": 1
+   }
+  ],
+  "property_highlights": [
+   {
+    "icon_name": "landmark",
+    "title": "Close to tourist attractions such as Watson Museum and Kaba Gandhi No Delo",
+    "button_label": "Discover nearby sights",
+    "button_link": "#hb-attractions"
+   },
+   {
+    "icon_name": "meal",
+    "title": "On-site traditional dining including authentic Kathiyawadi thali",
+    "button_label": "Explore dining",
+    "button_link": "#section-1"
+   },
+   {
+    "icon_name": "bed",
+    "title": "Perfect stay for business and leisure travellers",
+    "button_label": "See our rooms and suites",
+    "button_link": "#hb-featured"
+   }
+  ],
+  "feature_sections": [
+   {
+    "section_title": "Meeting venues at RJ Hotel & Resorts",
+    "menu_label": "Meetings & Events",
+    "image": "/files/rj-meeting2.jpg",
+    "description": "<p>Host corporate gatherings and private celebrations in the heart of Rajkot. Our Sapphire Hall offers 3,500 square feet of modern event space, complete with a pre-function foyer, modern AV technology and flexible layouts for up to 500 guests.</p>",
+    "button_label": "Enquire now",
+    "button_link": "#hb-footer",
+    "is_active": 1
+   },
+   {
+    "section_title": "All-day dining at RJ Hotel & Resorts",
+    "menu_label": "Dining",
+    "image": "/files/rj-dining2.jpg",
+    "description": "<p>Experience exceptional dining with two distinct culinary destinations.</p><p>Enjoy local flavours, authentic Kathiyawadi thalis and international classics at <strong>Spice Route</strong>, our all-day dining restaurant with interactive live kitchens. For quick bites or a coffee on the go, <strong>The Deli</strong> in the lobby offers fresh beverages and pastries throughout the day.</p>",
+    "is_active": 1
+   },
+   {
+    "section_title": "Workout in our 24/7 fitness centre",
+    "menu_label": "Fitness",
+    "image": "/files/rj-gym2.jpg",
+    "description": "<p>The fitness centre offers a modern and energising environment for guests looking to maintain their wellness routine while away from home. Equipped with cardio and strength-training equipment, it caters to all fitness levels.</p><p>Designed for comfort and convenience, it provides a welcoming space to stay active, recharge and focus on your wellbeing throughout your stay.</p>",
+    "is_active": 1
+   },
+   {
+    "section_title": "Unforgettable wedding celebrations in Rajkot",
+    "menu_label": "Weddings",
+    "image": "/files/rj-wedding.jpg",
+    "description": "<p>Celebrate your special moments at RJ Hotel &amp; Resorts, where elegant event spaces and personalised service come together to create unforgettable occasions. Whether you're planning a wedding, engagement, reception or family celebration, our versatile venues provide the perfect setting for gatherings of all sizes.</p><p>Complemented by exceptional catering, comfortable accommodation and dedicated event planning support, every detail is thoughtfully managed.</p>",
+    "button_label": "Plan your wedding",
+    "button_link": "#hb-footer",
+    "is_active": 1
+   },
+   {
+    "section_title": "Relax at the spa and pool",
+    "menu_label": "Spa & Pool",
+    "image": "/files/rj-spa.jpg",
+    "description": "<p>Unwind with traditional Ayurvedic and aromatherapy treatments at our spa, then take a dip in the outdoor swimming pool surrounded by landscaped gardens.</p>",
+    "is_active": 1
+   }
+  ],
+  "offers": [
+   {
+    "offer_title": "Book Direct & Save",
+    "description": "Book on our website and save up to 15% on your stay, with complimentary breakfast.",
+    "image": "/files/rj-pool2.jpg",
+    "price": 3999.0,
+    "price_suffix": "night",
+    "button_label": "Book now",
+    "button_link": "#hb-search",
+    "is_active": 1
+   },
+   {
+    "offer_title": "Weekend Family Getaway",
+    "description": "Two nights with breakfast and dinner, pool access and a late check-out for the whole family.",
+    "image": "/files/rj-dining.jpg",
+    "price": 8499.0,
+    "price_suffix": "night",
+    "button_label": "Book now",
+    "button_link": "#hb-search",
+    "is_active": 1
+   },
+   {
+    "offer_title": "Romantic Escape",
+    "description": "Suite stay with candle-light dinner, a couples spa ritual and room decoration.",
+    "image": "/files/rj-room6.jpg",
+    "price": 11999.0,
+    "price_suffix": "night",
+    "button_label": "Book now",
+    "button_link": "#hb-search",
+    "is_active": 1
+   }
+  ],
+  "attractions": [
+   {
+    "attraction_name": "Watson Museum",
+    "icon_name": "landmark",
+    "distance": "approx. 4 km from the hotel",
+    "description": "One of the oldest museums in Gujarat, set in Jubilee Garden, with colonial-era artefacts, sculptures and royal relics of Saurashtra."
+   },
+   {
+    "attraction_name": "Kaba Gandhi No Delo",
+    "icon_name": "landmark",
+    "distance": "approx. 5 km from the hotel",
+    "description": "The ancestral home of Mahatma Gandhi's family, now a museum with photographs and memorabilia of his early life."
+   },
+   {
+    "attraction_name": "Pradhyuman Zoological Park",
+    "icon_name": "tree",
+    "distance": "approx. 9 km from the hotel",
+    "description": "A large zoo on the banks of Lalpari Lake, home to Asiatic lions, leopards and many bird species."
+   },
+   {
+    "attraction_name": "Nyari Dam",
+    "icon_name": "waves",
+    "distance": "approx. 12 km from the hotel",
+    "description": "A scenic reservoir and picnic spot on the outskirts of the city, popular for sunsets and bird watching."
+   },
+   {
+    "attraction_name": "Race Course Ring Road",
+    "icon_name": "tree",
+    "distance": "approx. 4 km from the hotel",
+    "description": "Rajkot's favourite recreational ground with gardens, a lake front, sports facilities and evening food stalls."
+   },
+   {
+    "attraction_name": "Rotary Dolls Museum",
+    "icon_name": "landmark",
+    "distance": "approx. 5 km from the hotel",
+    "description": "A charming museum displaying over 1,400 dolls from more than 100 countries."
+   },
+   {
+    "attraction_name": "Ishwariya Park",
+    "icon_name": "tree",
+    "distance": "approx. 14 km from the hotel",
+    "description": "A landscaped park with a lake, boating, musical fountain and lush lawns, ideal for families."
+   },
+   {
+    "attraction_name": "Crystal Mall",
+    "icon_name": "shopping",
+    "distance": "approx. 3 km from the hotel",
+    "description": "One of Rajkot's leading shopping and entertainment destinations with retail outlets, dining and a cinema."
+   }
+  ],
+  "directions": [
+   {
+    "from_place": "Rajkot International Airport",
+    "icon_name": "plane",
+    "by_car": "Take National Highway 27 towards Rajkot city, join the 150 Feet Ring Road and continue to Raiya Circle. The hotel is on the left (approx. 35 minutes).",
+    "by_public_transport": "Airport taxis and app cabs are available at the arrivals area. Airport transfers can be arranged by the hotel on request."
+   },
+   {
+    "from_place": "Rajkot Junction Railway Station",
+    "icon_name": "train",
+    "by_car": "Head along Station Road towards Jamnagar Road, then take the 150 Feet Ring Road to Raiya Circle (approx. 20 minutes).",
+    "by_public_transport": "Auto-rickshaws and city buses are available outside the station."
+   },
+   {
+    "from_place": "Rajkot ST Bus Stand",
+    "icon_name": "bus",
+    "by_car": "Drive west via Dhebar Road and Kalawad Road to the 150 Feet Ring Road, then continue to Raiya Circle (approx. 15 minutes).",
+    "by_public_transport": "City BRTS buses stop near Raiya Circle, a short walk from the hotel."
+   }
+  ],
+  "faqs": [
+   {
+    "category": "General",
+    "question": "What are the check-in and check-out times at RJ Hotel & Resorts?",
+    "answer": "Check-in is from 14:00 and check-out is until 12:00. Early check-in and late check-out are subject to availability."
+   },
+   {
+    "category": "General",
+    "question": "What is the address of RJ Hotel & Resorts?",
+    "answer": "150 Feet Ring Road, Near Raiya Circle, Rajkot, Gujarat 360005, India."
+   },
+   {
+    "category": "General",
+    "question": "Is RJ Hotel & Resorts a smoke-free hotel?",
+    "answer": "All rooms are non-smoking. Smoking is permitted only in designated outdoor areas."
+   },
+   {
+    "category": "General",
+    "question": "Can I store my luggage at the hotel?",
+    "answer": "Yes, complimentary luggage storage is available at the front desk before check-in and after check-out."
+   },
+   {
+    "category": "Parking information",
+    "question": "Is parking available at the hotel?",
+    "answer": "Yes, free on-site parking is available for hotel guests."
+   },
+   {
+    "category": "Dining",
+    "question": "Is breakfast included in the room rate?",
+    "answer": "Breakfast is included with selected rate plans. You can see the meal plan for each rate while booking."
+   },
+   {
+    "category": "Dining",
+    "question": "Do you serve Jain and Gujarati food?",
+    "answer": "Yes, our restaurant serves Jain, Gujarati, Kathiyawadi, North Indian and continental dishes."
+   },
+   {
+    "category": "Pets policy",
+    "question": "Are pets allowed?",
+    "answer": "Pets are not allowed at the hotel, with the exception of service animals."
+   },
+   {
+    "category": "Meetings & Events",
+    "question": "How many guests can your banquet halls accommodate?",
+    "answer": "Our three halls can host events from 20 up to 500 guests. Contact us for a customised proposal."
+   },
+   {
+    "category": "Nearby attractions",
+    "question": "Which attractions are close to the hotel?",
+    "answer": "Watson Museum, Kaba Gandhi No Delo, Race Course and Crystal Mall are all within about 5 km."
+   }
+  ],
+  "social_links": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/"
+   },
+   {
+    "platform": "X",
+    "url": "https://x.com/"
+   },
+   {
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/"
+   },
+   {
+    "platform": "WhatsApp",
+    "url": "https://wa.me/919876543210"
+   }
+  ]
+ },
+ "amenities": [
+  {
+   "amenity_name": "Free Wi-Fi",
+   "amenity_code": "FREE_WIFI",
+   "category": "Technology",
+   "applies_to": "Room and Property",
+   "icon_name": "wifi",
+   "is_active": 1,
+   "name": "Free Wi-Fi"
+  },
+  {
+   "amenity_name": "Air Conditioning",
+   "amenity_code": "AIR_CONDITIONING",
+   "category": "Bedroom",
+   "applies_to": "Room",
+   "icon_name": "air-vent",
+   "is_active": 1,
+   "name": "Air Conditioning"
+  },
+  {
+   "amenity_name": "Television",
+   "amenity_code": "TELEVISION",
+   "category": "Entertainment",
+   "applies_to": "Room",
+   "icon_name": "tv",
+   "is_active": 1,
+   "name": "Television"
+  },
+  {
+   "amenity_name": "Refrigerator",
+   "amenity_code": "REFRIGERATOR",
+   "category": "Food and Dining",
+   "applies_to": "Room",
+   "icon_name": "refrigerator",
+   "is_active": 1,
+   "name": "Refrigerator"
+  },
+  {
+   "amenity_name": "Tea/Coffee Maker",
+   "amenity_code": "TEA_COFFEE_MAKER",
+   "category": "Food and Dining",
+   "applies_to": "Room",
+   "icon_name": "coffee",
+   "is_active": 1,
+   "name": "Tea/Coffee Maker"
+  },
+  {
+   "amenity_name": "Attached Bathroom",
+   "amenity_code": "ATTACHED_BATHROOM",
+   "category": "Bathroom",
+   "applies_to": "Room",
+   "icon_name": "bath",
+   "is_active": 1,
+   "name": "Attached Bathroom"
+  },
+  {
+   "amenity_name": "Hot Water",
+   "amenity_code": "HOT_WATER",
+   "category": "Bathroom",
+   "applies_to": "Room",
+   "icon_name": "droplet",
+   "is_active": 1,
+   "name": "Hot Water"
+  },
+  {
+   "amenity_name": "Hair Dryer",
+   "amenity_code": "HAIR_DRYER",
+   "category": "Bathroom",
+   "applies_to": "Room",
+   "icon_name": "wind",
+   "is_active": 1,
+   "name": "Hair Dryer"
+  },
+  {
+   "amenity_name": "Wardrobe",
+   "amenity_code": "WARDROBE",
+   "category": "Bedroom",
+   "applies_to": "Room",
+   "icon_name": "shirt",
+   "is_active": 1,
+   "name": "Wardrobe"
+  },
+  {
+   "amenity_name": "Work Desk",
+   "amenity_code": "WORK_DESK",
+   "category": "Bedroom",
+   "applies_to": "Room",
+   "icon_name": "lamp-desk",
+   "is_active": 1,
+   "name": "Work Desk"
+  },
+  {
+   "amenity_name": "Balcony",
+   "amenity_code": "BALCONY",
+   "category": "Outdoor",
+   "applies_to": "Room",
+   "icon_name": "fence",
+   "is_active": 1,
+   "name": "Balcony"
+  },
+  {
+   "amenity_name": "Room Service",
+   "amenity_code": "ROOM_SERVICE",
+   "category": "Food and Dining",
+   "applies_to": "Room and Property",
+   "icon_name": "concierge-bell",
+   "is_active": 1,
+   "name": "Room Service"
+  },
+  {
+   "amenity_name": "Telephone",
+   "amenity_code": "TELEPHONE",
+   "category": "Technology",
+   "applies_to": "Room",
+   "icon_name": "phone",
+   "is_active": 1,
+   "name": "Telephone"
+  },
+  {
+   "amenity_name": "Safe Locker",
+   "amenity_code": "SAFE_LOCKER",
+   "category": "Safety",
+   "applies_to": "Room",
+   "icon_name": "lock",
+   "is_active": 1,
+   "name": "Safe Locker"
+  },
+  {
+   "amenity_name": "Iron",
+   "amenity_code": "IRON",
+   "category": "General",
+   "applies_to": "Room",
+   "icon_name": "shirt",
+   "is_active": 1,
+   "name": "Iron"
+  },
+  {
+   "amenity_name": "Electric Kettle",
+   "amenity_code": "ELECTRIC_KETTLE",
+   "category": "Food and Dining",
+   "applies_to": "Room",
+   "icon_name": "cup-soda",
+   "is_active": 1,
+   "name": "Electric Kettle"
+  },
+  {
+   "amenity_name": "Swimming Pool",
+   "amenity_code": "SWIMMING_POOL",
+   "category": "Outdoor",
+   "applies_to": "Property",
+   "icon_name": "waves",
+   "is_active": 1,
+   "name": "Swimming Pool"
+  },
+  {
+   "amenity_name": "Restaurant",
+   "amenity_code": "RESTAURANT",
+   "category": "Food and Dining",
+   "applies_to": "Property",
+   "icon_name": "utensils",
+   "is_active": 1,
+   "name": "Restaurant"
+  },
+  {
+   "amenity_name": "Parking",
+   "amenity_code": "PARKING",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "car",
+   "is_active": 1,
+   "name": "Parking"
+  },
+  {
+   "amenity_name": "Gym",
+   "amenity_code": "GYM",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "dumbbell",
+   "is_active": 1,
+   "name": "Gym"
+  },
+  {
+   "amenity_name": "Spa",
+   "amenity_code": "SPA",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "flower",
+   "is_active": 1,
+   "name": "Spa"
+  },
+  {
+   "amenity_name": "Conference Room",
+   "amenity_code": "CONFERENCE_ROOM",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "presentation",
+   "is_active": 1,
+   "name": "Conference Room"
+  },
+  {
+   "amenity_name": "Airport Transfer",
+   "amenity_code": "AIRPORT_TRANSFER",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "plane",
+   "is_active": 1,
+   "name": "Airport Transfer"
+  },
+  {
+   "amenity_name": "Laundry",
+   "amenity_code": "LAUNDRY",
+   "category": "General",
+   "applies_to": "Property",
+   "icon_name": "washing-machine",
+   "is_active": 1,
+   "name": "Laundry"
+  }
+ ],
+ "room_types": [
+  {
+   "room_type_name": "Deluxe Room",
+   "room_type_code": "DLX",
+   "is_active": 1,
+   "is_published": 1,
+   "primary_image": "/files/rj-room2.jpg",
+   "default_rate": 3999.0,
+   "max_adults": 2,
+   "max_children": 1,
+   "description": "Elegant 280 sq. ft. room with a queen bed, work desk and city views.",
+   "detailed_description": "<p>Elegant 280 sq. ft. room with a queen bed, work desk and city views. Designed for comfort with premium bedding, blackout curtains and modern bathrooms.</p>",
+   "room_highlights": "Smart TV with satellite channels\nRain shower\nComplimentary Wi-Fi\nTea/coffee maker",
+   "max_occupancy": 3,
+   "room_area": 280.0,
+   "bed_configuration": "Queen Bed",
+   "room_view": "City View",
+   "smoking_policy": "Non-Smoking",
+   "smoking_allowed": 0,
+   "pets_allowed": 0,
+   "children_allowed": 1,
+   "extra_bed_allowed": 1,
+   "max_extra_beds": 1,
+   "check_in_instructions": "Please carry a valid government photo ID (Aadhaar, PAN, Passport or Driving Licence).",
+   "check_out_instructions": "Check-out is until 12:00. Late check-out is subject to availability.",
+   "images": [
+    {
+     "image": "/files/rj-room2.jpg",
+     "image_caption": "Deluxe Room",
+     "image_category": "Bedroom",
+     "is_primary_image": 1,
+     "display_order": 1,
+     "is_active": 1
+    },
+    {
+     "image": "/files/rj-room4.jpg",
+     "image_caption": "Deluxe Room",
+     "image_category": "Bedroom",
+     "is_primary_image": 0,
+     "display_order": 2,
+     "is_active": 1
+    }
+   ],
+   "amenities": [
+    {
+     "amenity": "Free Wi-Fi",
+     "amenity_code": "FREE_WIFI",
+     "category": "Technology",
+     "icon_name": "wifi",
+     "is_available": 1
+    },
+    {
+     "amenity": "Air Conditioning",
+     "amenity_code": "AIR_CONDITIONING",
+     "category": "Bedroom",
+     "icon_name": "air-vent",
+     "is_available": 1
+    },
+    {
+     "amenity": "Television",
+     "amenity_code": "TELEVISION",
+     "category": "Entertainment",
+     "icon_name": "tv",
+     "is_available": 1
+    },
+    {
+     "amenity": "Tea/Coffee Maker",
+     "amenity_code": "TEA_COFFEE_MAKER",
+     "category": "Food and Dining",
+     "icon_name": "coffee",
+     "is_available": 1
+    },
+    {
+     "amenity": "Safe Locker",
+     "amenity_code": "SAFE_LOCKER",
+     "category": "Safety",
+     "icon_name": "lock",
+     "is_available": 1
+    },
+    {
+     "amenity": "Attached Bathroom",
+     "amenity_code": "ATTACHED_BATHROOM",
+     "category": "Bathroom",
+     "icon_name": "bath",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hot Water",
+     "amenity_code": "HOT_WATER",
+     "category": "Bathroom",
+     "icon_name": "droplet",
+     "is_available": 1
+    },
+    {
+     "amenity": "Work Desk",
+     "amenity_code": "WORK_DESK",
+     "category": "Bedroom",
+     "icon_name": "lamp-desk",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hair Dryer",
+     "amenity_code": "HAIR_DRYER",
+     "category": "Bathroom",
+     "icon_name": "wind",
+     "is_available": 1
+    },
+    {
+     "amenity": "Room Service",
+     "amenity_code": "ROOM_SERVICE",
+     "category": "Food and Dining",
+     "icon_name": "concierge-bell",
+     "is_available": 1
+    }
+   ],
+   "name": "Deluxe Room"
+  },
+  {
+   "room_type_name": "Executive Room",
+   "room_type_code": "EXE",
+   "is_active": 1,
+   "is_published": 1,
+   "primary_image": "/files/rj-room3.jpg",
+   "default_rate": 5499.0,
+   "max_adults": 2,
+   "max_children": 2,
+   "description": "Spacious 360 sq. ft. room with a king bed, sitting area and pool views.",
+   "detailed_description": "<p>Spacious 360 sq. ft. room with a king bed, sitting area and pool views. Designed for comfort with premium bedding, blackout curtains and modern bathrooms.</p>",
+   "room_highlights": "Sitting area with sofa\nMinibar\nComplimentary breakfast on select plans\nPremium toiletries",
+   "max_occupancy": 4,
+   "room_area": 360.0,
+   "bed_configuration": "King Bed",
+   "room_view": "Pool View",
+   "smoking_policy": "Non-Smoking",
+   "smoking_allowed": 0,
+   "pets_allowed": 0,
+   "children_allowed": 1,
+   "extra_bed_allowed": 1,
+   "max_extra_beds": 1,
+   "check_in_instructions": "Please carry a valid government photo ID (Aadhaar, PAN, Passport or Driving Licence).",
+   "check_out_instructions": "Check-out is until 12:00. Late check-out is subject to availability.",
+   "images": [
+    {
+     "image": "/files/rj-room3.jpg",
+     "image_caption": "Executive Room",
+     "image_category": "Bedroom",
+     "is_primary_image": 1,
+     "display_order": 1,
+     "is_active": 1
+    },
+    {
+     "image": "/files/rj-room6.jpg",
+     "image_caption": "Executive Room",
+     "image_category": "Bedroom",
+     "is_primary_image": 0,
+     "display_order": 2,
+     "is_active": 1
+    }
+   ],
+   "amenities": [
+    {
+     "amenity": "Free Wi-Fi",
+     "amenity_code": "FREE_WIFI",
+     "category": "Technology",
+     "icon_name": "wifi",
+     "is_available": 1
+    },
+    {
+     "amenity": "Air Conditioning",
+     "amenity_code": "AIR_CONDITIONING",
+     "category": "Bedroom",
+     "icon_name": "air-vent",
+     "is_available": 1
+    },
+    {
+     "amenity": "Television",
+     "amenity_code": "TELEVISION",
+     "category": "Entertainment",
+     "icon_name": "tv",
+     "is_available": 1
+    },
+    {
+     "amenity": "Tea/Coffee Maker",
+     "amenity_code": "TEA_COFFEE_MAKER",
+     "category": "Food and Dining",
+     "icon_name": "coffee",
+     "is_available": 1
+    },
+    {
+     "amenity": "Safe Locker",
+     "amenity_code": "SAFE_LOCKER",
+     "category": "Safety",
+     "icon_name": "lock",
+     "is_available": 1
+    },
+    {
+     "amenity": "Attached Bathroom",
+     "amenity_code": "ATTACHED_BATHROOM",
+     "category": "Bathroom",
+     "icon_name": "bath",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hot Water",
+     "amenity_code": "HOT_WATER",
+     "category": "Bathroom",
+     "icon_name": "droplet",
+     "is_available": 1
+    },
+    {
+     "amenity": "Work Desk",
+     "amenity_code": "WORK_DESK",
+     "category": "Bedroom",
+     "icon_name": "lamp-desk",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hair Dryer",
+     "amenity_code": "HAIR_DRYER",
+     "category": "Bathroom",
+     "icon_name": "wind",
+     "is_available": 1
+    },
+    {
+     "amenity": "Room Service",
+     "amenity_code": "ROOM_SERVICE",
+     "category": "Food and Dining",
+     "icon_name": "concierge-bell",
+     "is_available": 1
+    },
+    {
+     "amenity": "Refrigerator",
+     "amenity_code": "REFRIGERATOR",
+     "category": "Food and Dining",
+     "icon_name": "refrigerator",
+     "is_available": 1
+    },
+    {
+     "amenity": "Balcony",
+     "amenity_code": "BALCONY",
+     "category": "Outdoor",
+     "icon_name": "fence",
+     "is_available": 1
+    }
+   ],
+   "name": "Executive Room"
+  },
+  {
+   "room_type_name": "RJ Royal Suite",
+   "room_type_code": "STE",
+   "is_active": 1,
+   "is_published": 1,
+   "primary_image": "/files/rj-room5.jpg",
+   "default_rate": 8999.0,
+   "max_adults": 3,
+   "max_children": 2,
+   "description": "650 sq. ft. suite with separate living room, king bed and garden views.",
+   "detailed_description": "<p>650 sq. ft. suite with separate living room, king bed and garden views. Designed for comfort with premium bedding, blackout curtains and modern bathrooms.</p>",
+   "room_highlights": "Separate living room\nBathtub and rain shower\nPersonalised butler service\nEvening turndown",
+   "max_occupancy": 5,
+   "room_area": 650.0,
+   "bed_configuration": "King Bed",
+   "room_view": "Garden View",
+   "smoking_policy": "Non-Smoking",
+   "smoking_allowed": 0,
+   "pets_allowed": 0,
+   "children_allowed": 1,
+   "extra_bed_allowed": 1,
+   "max_extra_beds": 1,
+   "check_in_instructions": "Please carry a valid government photo ID (Aadhaar, PAN, Passport or Driving Licence).",
+   "check_out_instructions": "Check-out is until 12:00. Late check-out is subject to availability.",
+   "images": [
+    {
+     "image": "/files/rj-room5.jpg",
+     "image_caption": "RJ Royal Suite",
+     "image_category": "Bedroom",
+     "is_primary_image": 1,
+     "display_order": 1,
+     "is_active": 1
+    },
+    {
+     "image": "/files/rj-bed.jpg",
+     "image_caption": "RJ Royal Suite",
+     "image_category": "Bedroom",
+     "is_primary_image": 0,
+     "display_order": 2,
+     "is_active": 1
+    },
+    {
+     "image": "/files/rj-room1.jpg",
+     "image_caption": "RJ Royal Suite",
+     "image_category": "Bedroom",
+     "is_primary_image": 0,
+     "display_order": 3,
+     "is_active": 1
+    }
+   ],
+   "amenities": [
+    {
+     "amenity": "Free Wi-Fi",
+     "amenity_code": "FREE_WIFI",
+     "category": "Technology",
+     "icon_name": "wifi",
+     "is_available": 1
+    },
+    {
+     "amenity": "Air Conditioning",
+     "amenity_code": "AIR_CONDITIONING",
+     "category": "Bedroom",
+     "icon_name": "air-vent",
+     "is_available": 1
+    },
+    {
+     "amenity": "Television",
+     "amenity_code": "TELEVISION",
+     "category": "Entertainment",
+     "icon_name": "tv",
+     "is_available": 1
+    },
+    {
+     "amenity": "Tea/Coffee Maker",
+     "amenity_code": "TEA_COFFEE_MAKER",
+     "category": "Food and Dining",
+     "icon_name": "coffee",
+     "is_available": 1
+    },
+    {
+     "amenity": "Safe Locker",
+     "amenity_code": "SAFE_LOCKER",
+     "category": "Safety",
+     "icon_name": "lock",
+     "is_available": 1
+    },
+    {
+     "amenity": "Attached Bathroom",
+     "amenity_code": "ATTACHED_BATHROOM",
+     "category": "Bathroom",
+     "icon_name": "bath",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hot Water",
+     "amenity_code": "HOT_WATER",
+     "category": "Bathroom",
+     "icon_name": "droplet",
+     "is_available": 1
+    },
+    {
+     "amenity": "Work Desk",
+     "amenity_code": "WORK_DESK",
+     "category": "Bedroom",
+     "icon_name": "lamp-desk",
+     "is_available": 1
+    },
+    {
+     "amenity": "Hair Dryer",
+     "amenity_code": "HAIR_DRYER",
+     "category": "Bathroom",
+     "icon_name": "wind",
+     "is_available": 1
+    },
+    {
+     "amenity": "Room Service",
+     "amenity_code": "ROOM_SERVICE",
+     "category": "Food and Dining",
+     "icon_name": "concierge-bell",
+     "is_available": 1
+    },
+    {
+     "amenity": "Refrigerator",
+     "amenity_code": "REFRIGERATOR",
+     "category": "Food and Dining",
+     "icon_name": "refrigerator",
+     "is_available": 1
+    },
+    {
+     "amenity": "Balcony",
+     "amenity_code": "BALCONY",
+     "category": "Outdoor",
+     "icon_name": "fence",
+     "is_available": 1
+    }
+   ],
+   "name": "RJ Royal Suite"
+  }
+ ],
+ "rooms": [
+  {
+   "room_number": "101",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "101"
+  },
+  {
+   "room_number": "102",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "102"
+  },
+  {
+   "room_number": "103",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "103"
+  },
+  {
+   "room_number": "104",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "104"
+  },
+  {
+   "room_number": "105",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "105"
+  },
+  {
+   "room_number": "106",
+   "room_type": "Deluxe Room",
+   "floor": "1",
+   "is_enabled": 1,
+   "name": "106"
+  },
+  {
+   "room_number": "201",
+   "room_type": "Executive Room",
+   "floor": "2",
+   "is_enabled": 1,
+   "name": "201"
+  },
+  {
+   "room_number": "202",
+   "room_type": "Executive Room",
+   "floor": "2",
+   "is_enabled": 1,
+   "name": "202"
+  },
+  {
+   "room_number": "203",
+   "room_type": "Executive Room",
+   "floor": "2",
+   "is_enabled": 1,
+   "name": "203"
+  },
+  {
+   "room_number": "204",
+   "room_type": "Executive Room",
+   "floor": "2",
+   "is_enabled": 1,
+   "name": "204"
+  },
+  {
+   "room_number": "301",
+   "room_type": "RJ Royal Suite",
+   "floor": "3",
+   "is_enabled": 1,
+   "name": "301"
+  },
+  {
+   "room_number": "302",
+   "room_type": "RJ Royal Suite",
+   "floor": "3",
+   "is_enabled": 1,
+   "name": "302"
+  }
+ ],
+ "rate_plans": [
+  {
+   "plan_name": "Deluxe Room - Flexible",
+   "room_type": "Deluxe Room",
+   "rate": 3999.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Best flexible rate. Free cancellation up to 24 hours before arrival.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "Deluxe Room - Flexible"
+  },
+  {
+   "plan_name": "Deluxe Room - Bed & Breakfast",
+   "room_type": "Deluxe Room",
+   "rate": 4699.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Breakfast Included",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Includes buffet breakfast at Spice Route for all registered guests.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "Deluxe Room - Bed & Breakfast"
+  },
+  {
+   "plan_name": "Deluxe Room - Advance Saver",
+   "room_type": "Deluxe Room",
+   "rate": 3999.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 0,
+   "free_cancellation": 0,
+   "free_cancellation_hours": 0,
+   "cancellation_policy": "Non-refundable once booked.",
+   "rate_plan_description": "Save 12% when you pay in advance. Non-refundable.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 12.0,
+   "name": "Deluxe Room - Advance Saver"
+  },
+  {
+   "plan_name": "Executive Room - Flexible",
+   "room_type": "Executive Room",
+   "rate": 5499.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Best flexible rate. Free cancellation up to 24 hours before arrival.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "Executive Room - Flexible"
+  },
+  {
+   "plan_name": "Executive Room - Bed & Breakfast",
+   "room_type": "Executive Room",
+   "rate": 6199.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Breakfast Included",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Includes buffet breakfast at Spice Route for all registered guests.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "Executive Room - Bed & Breakfast"
+  },
+  {
+   "plan_name": "Executive Room - Advance Saver",
+   "room_type": "Executive Room",
+   "rate": 5499.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 0,
+   "free_cancellation": 0,
+   "free_cancellation_hours": 0,
+   "cancellation_policy": "Non-refundable once booked.",
+   "rate_plan_description": "Save 12% when you pay in advance. Non-refundable.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 12.0,
+   "name": "Executive Room - Advance Saver"
+  },
+  {
+   "plan_name": "RJ Royal Suite - Flexible",
+   "room_type": "RJ Royal Suite",
+   "rate": 8999.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Best flexible rate. Free cancellation up to 24 hours before arrival.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "RJ Royal Suite - Flexible"
+  },
+  {
+   "plan_name": "RJ Royal Suite - Bed & Breakfast",
+   "room_type": "RJ Royal Suite",
+   "rate": 9699.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Breakfast Included",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 24,
+   "cancellation_policy": "Free cancellation until 24 hours before check-in.",
+   "rate_plan_description": "Includes buffet breakfast at Spice Route for all registered guests.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 0.0,
+   "name": "RJ Royal Suite - Bed & Breakfast"
+  },
+  {
+   "plan_name": "RJ Royal Suite - Advance Saver",
+   "room_type": "RJ Royal Suite",
+   "rate": 8999.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Room Only",
+   "is_refundable": 0,
+   "free_cancellation": 0,
+   "free_cancellation_hours": 0,
+   "cancellation_policy": "Non-refundable once booked.",
+   "rate_plan_description": "Save 12% when you pay in advance. Non-refundable.",
+   "extra_adult_charge": 800.0,
+   "extra_child_charge": 400.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 2,
+   "included_children": 1,
+   "rate_includes_tax": 0,
+   "discount_percentage": 12.0,
+   "name": "RJ Royal Suite - Advance Saver"
+  },
+  {
+   "plan_name": "Corporate - Deluxe Room",
+   "room_type": "Deluxe Room",
+   "rate": 3999.0,
+   "valid_from": "2026-01-01",
+   "valid_to": "2027-12-31",
+   "active": 1,
+   "meal_plan": "Breakfast Included",
+   "is_refundable": 1,
+   "free_cancellation": 1,
+   "free_cancellation_hours": 12,
+   "rate_plan_description": "Negotiated corporate rate with breakfast.",
+   "extra_adult_charge": 0.0,
+   "extra_child_charge": 0.0,
+   "extra_bed_charge": 0.0,
+   "included_adults": 0,
+   "included_children": 0,
+   "rate_includes_tax": 0,
+   "discount_percentage": 15.0,
+   "customer_group": "Commercial",
+   "name": "Corporate - Deluxe Room"
+  }
+ ],
+ "guests": [
+  {
+   "customer_name": "Aarav Mehta",
+   "mobile_no": "+91 98250 10001",
+   "email_id": "aarav.mehta@mail.example"
+  },
+  {
+   "customer_name": "Ananya Iyer",
+   "mobile_no": "+91 98250 10004",
+   "email_id": "ananya.iyer@mail.example"
+  },
+  {
+   "customer_name": "Arjun Reddy",
+   "mobile_no": "+91 98250 10007"
+  },
+  {
+   "customer_name": "Diya Sharma",
+   "mobile_no": "+91 98250 10002",
+   "email_id": "diya.sharma@mail.example"
+  },
+  {
+   "customer_name": "Harsh Vaghela",
+   "mobile_no": "+91 98250 10013",
+   "email_id": "harsh.vaghela@mail.example"
+  },
+  {
+   "customer_name": "Ishaan Bhatt",
+   "mobile_no": "+91 98250 10009"
+  },
+  {
+   "customer_name": "Kavya Gupta",
+   "mobile_no": "+91 98250 10008",
+   "email_id": "kavya.gupta@mail.example"
+  },
+  {
+   "customer_name": "Meera Nair",
+   "mobile_no": "+91 98250 10006",
+   "email_id": "meera.nair@mail.example"
+  },
+  {
+   "customer_name": "Neha Kapoor",
+   "mobile_no": "+91 98250 11223",
+   "email_id": "guest@rjhotels.example"
+  },
+  {
+   "customer_name": "Nisha Parmar",
+   "mobile_no": "+91 98250 10012"
+  },
+  {
+   "customer_name": "Pooja Trivedi",
+   "mobile_no": "+91 98250 10010",
+   "email_id": "pooja.trivedi@mail.example"
+  },
+  {
+   "customer_name": "Rahul Chauhan",
+   "mobile_no": "+91 98250 10015"
+  },
+  {
+   "customer_name": "Rohan Verma",
+   "mobile_no": "+91 98250 10003"
+  },
+  {
+   "customer_name": "Siddharth Rao",
+   "mobile_no": "+91 98250 10011"
+  },
+  {
+   "customer_name": "Sneha Pandya",
+   "mobile_no": "+91 98250 10016",
+   "email_id": "sneha.pandya@mail.example"
+  },
+  {
+   "customer_name": "Tanvi Kulkarni",
+   "mobile_no": "+91 98250 10014"
+  },
+  {
+   "customer_name": "Vikram Singh",
+   "mobile_no": "+91 98250 10005"
+  }
+ ],
+ "reservations": [
+  {
+   "guest": "Aarav Mehta",
+   "status": "Checked Out",
+   "room_type": "Deluxe Room",
+   "room": "103",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "ABCPM1234K",
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: departed guest",
+   "check_in": 0,
+   "check_out": 1,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 3999.0,
+     "reference": "DEMO-00059"
+    }
+   ]
+  },
+  {
+   "guest": "Diya Sharma",
+   "status": "Checked Out",
+   "room_type": "Executive Room",
+   "room": "203",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "BXDPS5678L",
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: departed guest",
+   "check_in": 0,
+   "check_out": 1,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "Credit Card",
+     "amount": 5499.0,
+     "reference": "DEMO-00060"
+    }
+   ]
+  },
+  {
+   "guest": "Rohan Verma",
+   "status": "Checked Out",
+   "room_type": "Deluxe Room",
+   "room": "104",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "CKRPV2468M",
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: departed guest",
+   "check_in": 0,
+   "check_out": 1,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "Cash",
+     "amount": 3999.0,
+     "reference": "DEMO-00061"
+    }
+   ]
+  },
+  {
+   "guest": "Ananya Iyer",
+   "status": "Checked In",
+   "room_type": "Deluxe Room",
+   "room": "101",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "DLWPI1357N",
+   "adults": 2,
+   "children": 1,
+   "remarks": "Demo: in-house guest",
+   "check_in": 0,
+   "check_out": 3,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 3999.0,
+     "reference": "DEMO-00062"
+    }
+   ]
+  },
+  {
+   "guest": "Vikram Singh",
+   "status": "Checked In",
+   "room_type": "Deluxe Room",
+   "room": "102",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "EMXPS9753P",
+   "adults": 1,
+   "children": 0,
+   "remarks": "Demo: in-house guest",
+   "check_in": 0,
+   "check_out": 2,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "Cash",
+     "amount": 1600.0,
+     "reference": "DEMO-00063"
+    }
+   ]
+  },
+  {
+   "guest": "Meera Nair",
+   "status": "Checked In",
+   "room_type": "Executive Room",
+   "room": "201",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "FNYPN8642Q",
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: in-house guest",
+   "check_in": 0,
+   "check_out": 4,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "Credit Card",
+     "amount": 2200.0,
+     "reference": "DEMO-00064"
+    }
+   ]
+  },
+  {
+   "guest": "Arjun Reddy",
+   "status": "Checked In",
+   "room_type": "Executive Room",
+   "room": "202",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "GPZPR7531R",
+   "adults": 2,
+   "children": 1,
+   "remarks": "Demo: in-house guest",
+   "check_in": 0,
+   "check_out": 1,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Harsh Vaghela",
+   "status": "Checked In",
+   "room_type": "RJ Royal Suite",
+   "room": "301",
+   "rate_plan": null,
+   "guest_id_type": "PAN",
+   "guest_id_number": "HQAPG6420S",
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: in-house guest",
+   "check_in": 0,
+   "check_out": 2,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "Bank Transfer",
+     "amount": 8999.0,
+     "reference": "DEMO-00066"
+    }
+   ]
+  },
+  {
+   "guest": "Kavya Gupta",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: arriving today, late check-in ~ 21:00",
+   "check_in": 0,
+   "check_out": 2,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Ishaan Bhatt",
+   "status": "Reserved",
+   "room_type": "Executive Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 1,
+   "children": 0,
+   "remarks": "Demo: arriving today, airport pickup requested",
+   "check_in": 0,
+   "check_out": 1,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 2000.0,
+     "reference": "UPI-DEMO-001"
+    }
+   ]
+  },
+  {
+   "guest": "Pooja Trivedi",
+   "status": "Reserved",
+   "room_type": "RJ Royal Suite",
+   "room": null,
+   "rate_plan": "RJ Royal Suite - Bed & Breakfast",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 1,
+   "remarks": "Demo: future reservation",
+   "check_in": 3,
+   "check_out": 6,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 5000.0,
+     "reference": "UPI-DEMO-3"
+    }
+   ]
+  },
+  {
+   "guest": "Siddharth Rao",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: future reservation",
+   "check_in": 5,
+   "check_out": 7,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Nisha Parmar",
+   "status": "Reserved",
+   "room_type": "Executive Room",
+   "room": null,
+   "rate_plan": "Executive Room - Bed & Breakfast",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 2,
+   "remarks": "Demo: future reservation",
+   "check_in": 7,
+   "check_out": 11,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 3000.0,
+     "reference": "UPI-DEMO-7"
+    }
+   ]
+  },
+  {
+   "guest": "Harsh Vaghela",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": "Corporate - Deluxe Room",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 1,
+   "children": 0,
+   "remarks": "Demo: future reservation",
+   "check_in": 10,
+   "check_out": 13,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Tanvi Kulkarni",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": "Deluxe Room - Advance Saver",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: future reservation",
+   "check_in": 12,
+   "check_out": 14,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 7038.0,
+     "reference": "UPI-DEMO-12"
+    }
+   ]
+  },
+  {
+   "guest": "Rahul Chauhan",
+   "status": "Reserved",
+   "room_type": "Executive Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: future reservation",
+   "check_in": 18,
+   "check_out": 23,
+   "website_user": null,
+   "payments": [
+    {
+     "mode": "UPI",
+     "amount": 10000.0,
+     "reference": "UPI-DEMO-18"
+    }
+   ]
+  },
+  {
+   "guest": "Sneha Pandya",
+   "status": "Reserved",
+   "room_type": "RJ Royal Suite",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: future reservation",
+   "check_in": 24,
+   "check_out": 26,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Meera Nair",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": "Deluxe Room - Flexible",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 1,
+   "remarks": "Demo: future reservation",
+   "check_in": 30,
+   "check_out": 33,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Rohan Verma",
+   "status": "Cancelled",
+   "room_type": "Executive Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: cancelled by guest",
+   "check_in": 9,
+   "check_out": 11,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Diya Sharma",
+   "status": "Cancelled",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": null,
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Demo: cancelled by guest",
+   "check_in": 15,
+   "check_out": 17,
+   "website_user": null,
+   "payments": []
+  },
+  {
+   "guest": "Neha Kapoor",
+   "status": "Reserved",
+   "room_type": "Executive Room",
+   "room": null,
+   "rate_plan": "Executive Room - Bed & Breakfast",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Online booking from website.\nGuest: Neha Kapoor | +91 98250 11223 | guest@rjhotels.example\nRate: Executive Room - Bed & Breakfast (Breakfast Included)\nSpecial requests: Anniversary trip - a high floor please",
+   "check_in": 20,
+   "check_out": 22,
+   "website_user": "guest@rjhotels.example",
+   "payments": []
+  },
+  {
+   "guest": "Neha Kapoor",
+   "status": "Reserved",
+   "room_type": "Deluxe Room",
+   "room": null,
+   "rate_plan": "Deluxe Room - Flexible",
+   "guest_id_type": "",
+   "guest_id_number": null,
+   "adults": 2,
+   "children": 0,
+   "remarks": "Online booking from website.\nGuest: Neha Kapoor | +91 98250 11223 | guest@rjhotels.example\nRate: Deluxe Room - Flexible (Room Only)",
+   "check_in": 40,
+   "check_out": 41,
+   "website_user": "guest@rjhotels.example",
+   "payments": []
+  }
+ ],
+ "ota_reservations": [
+  {
+   "naming_series": "OTA-.YYYY.-",
+   "import_status": "Pending",
+   "booking_status": "New",
+   "channel_name": "Booking.com",
+   "channex_booking_id": "BDC-4821937",
+   "revision_id": "BDC-4821937-r1",
+   "check_in_date": 6,
+   "check_out_date": 8,
+   "nights": 2,
+   "hotel_room_type": "Deluxe Room",
+   "rooms": 1,
+   "adults": 2,
+   "children": 0,
+   "guest_name": "Liam Fernandes",
+   "guest_phone": "+91 90000 00006",
+   "total_amount": 8598.0,
+   "currency": "INR",
+   "payment_collection_type": "Pay at hotel",
+   "special_requests": "Non-smoking room, early check-in if possible",
+   "raw_payload": "{\"demo\": true, \"ota\": \"Booking.com\", \"booking_id\": \"BDC-4821937\"}"
+  },
+  {
+   "naming_series": "OTA-.YYYY.-",
+   "import_status": "Pending",
+   "booking_status": "New",
+   "channel_name": "MakeMyTrip",
+   "channex_booking_id": "MMT-77219034",
+   "revision_id": "MMT-77219034-r1",
+   "check_in_date": 11,
+   "check_out_date": 14,
+   "nights": 3,
+   "hotel_room_type": "Executive Room",
+   "rooms": 1,
+   "adults": 2,
+   "children": 0,
+   "guest_name": "Priyanka Joshi",
+   "guest_phone": "+91 90000 00011",
+   "total_amount": 17997.0,
+   "currency": "INR",
+   "payment_collection_type": "Pay at hotel",
+   "raw_payload": "{\"demo\": true, \"ota\": \"MakeMyTrip\", \"booking_id\": \"MMT-77219034\"}"
+  },
+  {
+   "naming_series": "OTA-.YYYY.-",
+   "import_status": "Pending",
+   "booking_status": "New",
+   "channel_name": "Agoda",
+   "channex_booking_id": "AGD-1100458821",
+   "revision_id": "AGD-1100458821-r1",
+   "check_in_date": 14,
+   "check_out_date": 16,
+   "nights": 2,
+   "hotel_room_type": "RJ Royal Suite",
+   "rooms": 1,
+   "adults": 2,
+   "children": 0,
+   "guest_name": "Daniel Wong",
+   "guest_phone": "+91 90000 00014",
+   "total_amount": 19398.0,
+   "currency": "INR",
+   "payment_collection_type": "Pay at hotel",
+   "special_requests": "Honeymoon couple - flowers in room",
+   "raw_payload": "{\"demo\": true, \"ota\": \"Agoda\", \"booking_id\": \"AGD-1100458821\"}"
+  },
+  {
+   "naming_series": "OTA-.YYYY.-",
+   "import_status": "Rejected",
+   "booking_status": "New",
+   "channel_name": "Goibibo",
+   "channex_booking_id": "GIB-5543210",
+   "revision_id": "GIB-5543210-r1",
+   "check_in_date": 8,
+   "check_out_date": 9,
+   "nights": 1,
+   "hotel_room_type": "Deluxe Room",
+   "rooms": 1,
+   "adults": 1,
+   "children": 0,
+   "guest_name": "Amit Solanki",
+   "guest_phone": "+91 90000 00008",
+   "total_amount": 3999.0,
+   "currency": "INR",
+   "payment_collection_type": "Pay at hotel",
+   "rejection_reason": "Duplicate booking (guest re-booked directly).",
+   "raw_payload": "{\"demo\": true, \"ota\": \"Goibibo\", \"booking_id\": \"GIB-5543210\"}"
+  }
+ ],
+ "issues": [
+  {
+   "subject": "Bathroom tap leaking",
+   "hotel_room": "302",
+   "status": "Resolved",
+   "priority": "Low",
+   "description": "Slow leak in the wash basin tap."
+  },
+  {
+   "subject": "AC not cooling",
+   "hotel_room": "105",
+   "status": "Open",
+   "priority": "High",
+   "description": "Guest reported the air conditioner is not cooling. Technician called."
+  }
+ ],
+ "users": [
+  {
+   "email": "guest@rjhotels.example",
+   "first_name": "Neha Kapoor",
+   "last_name": "",
+   "user_type": "Website User",
+   "roles": [
+    "Customer"
+   ]
+  },
+  {
+   "email": "housekeeping@rjhotels.example",
+   "first_name": "Sunita",
+   "last_name": "Patel",
+   "user_type": "System User",
+   "roles": [
+    "Hospitality User",
+    "Housekeeping Staff"
+   ]
+  },
+  {
+   "email": "manager@rjhotels.example",
+   "first_name": "Karan",
+   "last_name": "Joshi",
+   "user_type": "System User",
+   "roles": [
+    "Hospitality Manager",
+    "Hospitality User",
+    "Accounts Manager",
+    "Accounts User"
+   ]
+  },
+  {
+   "email": "frontdesk@rjhotels.example",
+   "first_name": "Riya",
+   "last_name": "Desai",
+   "user_type": "System User",
+   "roles": [
+    "Accounts User",
+    "Hospitality User"
+   ]
+  }
+ ]
+}
