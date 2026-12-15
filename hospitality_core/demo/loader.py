@@ -11,7 +11,7 @@ import shutil
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, getdate, nowdate
+from frappe.utils import add_days, flt, getdate, nowdate
 
 HERE = os.path.dirname(__file__)
 DEMO_PASSWORD = "Demo@2026"
@@ -171,7 +171,7 @@ def _mode(mode):
 def _reservations(rows, guests, day):
     from hospitality_core.api.console import receive_payment
     from hospitality_core.hospitality_core.doctype.hotel_reservation.hotel_reservation import (
-        cancel_reservation, check_in, check_out)
+        cancel_reservation, check_in, check_out, get_billing_summary)
 
     for r in rows:
         res = frappe.get_doc({
@@ -190,6 +190,11 @@ def _reservations(rows, guests, day):
             check_in(res.name, room=r["room"], guest_id_type=r.get("guest_id_type") or "Passport",
                      guest_id_number=r.get("guest_id_number") or "DEMO1234")
         if r["status"] == "Checked Out":
+            # Taxes on this site (e.g. GST) can make the bill larger than the demo payment: settle the rest.
+            balance = flt(get_billing_summary(res.name).get("balance"))
+            if balance > 0:
+                last_mode = r["payments"][-1]["mode"] if r["payments"] else "Cash"
+                receive_payment(res.name, _mode(last_mode), balance, "DEMO-SETTLE")
             check_out(res.name)
         elif r["status"] == "Cancelled":
             cancel_reservation(res.name)
