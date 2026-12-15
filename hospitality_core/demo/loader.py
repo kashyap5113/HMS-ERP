@@ -37,10 +37,12 @@ def run(user=None):
         msg, indicator = _("Demo data loaded. Demo logins use the password {0}.").format(DEMO_PASSWORD), "green"
     except Exception:
         frappe.db.rollback()
+        print(frappe.get_traceback())
         frappe.log_error(title="Hospitality demo data load failed")
         msg, indicator = _("Loading demo data failed. See Error Log for details."), "red"
     finally:
         frappe.set_user(original_user)
+    print(msg)
     if user:
         frappe.publish_realtime("hospitality_demo_loaded", {"message": msg, "indicator": indicator}, user=user)
 
@@ -155,6 +157,11 @@ def _users(users):
 
 
 def _mode(mode):
+    # The Razorpay gateway's Mode of Payment only accepts verified online payments,
+    # so demo counter payments in that mode are recorded as Cash instead.
+    from hospitality_core.integrations.razorpay.guards import gateway_mode_of_payment
+    if mode == gateway_mode_of_payment():
+        mode = "Cash"
     if frappe.db.exists("Mode of Payment", mode):
         return mode
     return frappe.get_doc({"doctype": "Mode of Payment", "mode_of_payment": mode,
